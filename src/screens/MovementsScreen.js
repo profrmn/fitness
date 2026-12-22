@@ -3,7 +3,7 @@ import { Pressable, ScrollView, TextInput, View } from "react-native";
 import { useStore } from "../state/store";
 import { restoreBuiltins, setBuiltinEnabled } from "../state/movements";
 import { FONTS, useTheme } from "../theme";
-import { MOVEMENTS, PATTERNS, ROLES, toMovement } from "../generator";
+import { EQUIPMENT_FILTERS, MOVEMENTS, PATTERNS, ROLES, filterMovements, toMovement } from "../generator";
 import Txt from "../components/Txt";
 import Icon from "../components/Icon";
 import { Card, Chip, GhostButton, GradientButton, IconButton, ScreenHeader, Segmented } from "../components/ui";
@@ -11,8 +11,6 @@ import { MetaPill } from "../components/SectionCard";
 import MovementForm from "./MovementForm";
 import { tap } from "../utils/haptics";
 import { labelOf, movementSummary } from "../utils/labels";
-
-const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 function SearchBox({ value, onChange }) {
   const { C } = useTheme();
@@ -134,18 +132,22 @@ function BuiltInView() {
   const { C } = useTheme();
   const [query, setQuery] = useState("");
   const [pattern, setPattern] = useState(null);
+  const [equipment, setEquipment] = useState(null);
   const [hiddenOnly, setHiddenOnly] = useState(false);
   const off = useMemo(() => new Set(state.disabledMovements), [state.disabledMovements]);
 
-  const q = norm(query);
-  const rows = MOVEMENTS.filter(
-    (m) => (!q || norm(m.name).includes(q)) && (!pattern || m.patterns.includes(pattern)) && (!hiddenOnly || off.has(m.id)),
-  );
+  const rows = filterMovements(MOVEMENTS, { query, pattern, equipment }).filter((m) => !hiddenOnly || off.has(m.id));
 
   return (
     <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
       <SearchBox value={query} onChange={setQuery} />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 12 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingTop: 12, paddingBottom: 8 }}>
+        <Chip label="All equipment" selected={!equipment} onPress={() => setEquipment(null)} />
+        {EQUIPMENT_FILTERS.map(({ id, label }) => (
+          <Chip key={id} label={label} selected={equipment === id} onPress={() => setEquipment(equipment === id ? null : id)} />
+        ))}
+      </ScrollView>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingBottom: 12 }}>
         <Chip label="All patterns" selected={!pattern} onPress={() => setPattern(null)} />
         {Object.entries(PATTERNS).map(([id, label]) => (
           <Chip key={id} label={label} selected={pattern === id} onPress={() => setPattern(pattern === id ? null : id)} />
