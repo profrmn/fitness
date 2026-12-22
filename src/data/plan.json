@@ -1,0 +1,1814 @@
+{
+ "blocks": {
+  "A": {
+   "n": "Foundation",
+   "d": "Weeks 1–3. Groove positions with moderate loads. Add 2.5–5 kg a week when every rep looked the same."
+  },
+  "D": {
+   "n": "Deload",
+   "d": "Week 4. Volume down about 40%, loads light. Move well, sleep, recover."
+  },
+  "B": {
+   "n": "Build",
+   "d": "Weeks 5–7. Heavier strength and denser MetCons. Push the pace on the last rounds."
+  },
+  "T": {
+   "n": "Test",
+   "d": "Week 8. Heavy triples and a retest of the Week 1–2 benchmarks. Log everything."
+  }
+ },
+ "sessionNames": {
+  "S1": "S1 Squat",
+  "S2": "S2 Press + Pull",
+  "S3": "S3 Hinge",
+  "C": "Cardio"
+ },
+ "weeks": [
+  {
+   "week": 1,
+   "block": "A",
+   "sessions": {
+    "S1": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row or bike",
+       "2 rounds: 10 Cossack squats · 10 glute bridges · 5 inchworms",
+       "Empty bar: 10 front squats · 5 strict presses",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Back Squat",
+        "text": "5×5 @ 70% 1RM, rest 2–3 min",
+        "cue": "Brace before every rep. Same depth every set."
+       },
+       {
+        "name": "Accessory superset · 3 rounds",
+        "items": [
+         "10/side DB Bulgarian split squats",
+         "30–45 s plank"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "AMRAP 12",
+      "name": "Base Camp",
+      "lines": [
+       "12 cal row",
+       "10 goblet squats (24/16 kg)",
+       "8 burpees"
+      ],
+      "scale": "Fewer calories, lighter bell, step-back burpees."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy bike",
+       "Couch stretch 45 s/side",
+       "Deep squat hold 60 s"
+      ]
+     }
+    ],
+    "S2": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy bike",
+       "2 rounds: 10 PVC pass-throughs · 10 scap pull-ups · 10 band pull-aparts",
+       "Empty bar: 10 strict presses · 10 bent-over rows",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Strict Press",
+        "text": "5×5 @ 70% 1RM, rest 2 min",
+        "cue": "Glutes tight, no layback."
+       },
+       {
+        "name": "Pull superset · 4 rounds",
+        "items": [
+         "5–8 strict pull-ups (banded ok)",
+         "10/side DB rows"
+        ],
+        "cue": "Stop 1–2 reps short of failure."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "AMRAP 10",
+      "name": "Pulley",
+      "lines": [
+       "5 pull-ups",
+       "10 push-ups",
+       "15 air squats"
+      ],
+      "scale": "Ring rows for pull-ups, hands-elevated push-ups."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy walk",
+       "Lat stretch on the rig 45 s/side",
+       "Doorway pec stretch 45 s/side"
+      ]
+     }
+    ],
+    "S3": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row",
+       "2 rounds: 10 good mornings · 10 hip bridges · 20 s hollow hold",
+       "Empty bar: 5 RDLs · 5 hang muscle cleans",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Deadlift",
+        "text": "5×5 @ 70% 1RM, rest 2–3 min",
+        "cue": "Wedge in, push the floor away, no hitching."
+       },
+       {
+        "name": "Accessory · 3 rounds",
+        "items": [
+         "12 KB swings, crisp hips",
+         "20 s hollow hold"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "3 RFT",
+      "name": "Swing Shift",
+      "lines": [
+       "500 m row",
+       "21 KB swings (24/16 kg)",
+       "12 sit-ups",
+       "Cap 14 min"
+      ],
+      "scale": "400 m run instead of row; lighter bell."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy row",
+       "Pigeon 45 s/side",
+       "Child's pose 60 s"
+      ]
+     }
+    ],
+    "C": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "5 min",
+      "items": [
+       "5 min very easy on the same machine",
+       "10 leg swings/side, 10 arm circles"
+      ]
+     },
+     {
+      "id": "main",
+      "kind": "list",
+      "title": "Cardio",
+      "meta": "30–40 min",
+      "cue": "Nose breathing only, you could hold a conversation",
+      "items": [
+       "30 min zone 2: row, bike or run"
+      ]
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "Easy walk",
+       "Calf and hip flexor stretch, 45 s/side"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "week": 2,
+   "block": "A",
+   "sessions": {
+    "S1": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row or bike",
+       "2 rounds: 10 Cossack squats · 10 glute bridges · 5 inchworms",
+       "Empty bar: 10 front squats · 5 strict presses",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Back Squat",
+        "text": "5×4 @ 75% 1RM, rest 2–3 min",
+        "cue": "Brace before every rep. Same depth every set."
+       },
+       {
+        "name": "Accessory superset · 3 rounds",
+        "items": [
+         "10/side DB Bulgarian split squats",
+         "30–45 s plank"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "FOR TIME",
+      "name": "Ladder 21",
+      "lines": [
+       "21-15-9",
+       "Thrusters (43/30 kg)",
+       "Cal row",
+       "Cap 10 min"
+      ],
+      "scale": "Thrusters at a weight you can do 10 unbroken fresh."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy bike",
+       "Couch stretch 45 s/side",
+       "Deep squat hold 60 s"
+      ]
+     }
+    ],
+    "S2": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy bike",
+       "2 rounds: 10 PVC pass-throughs · 10 scap pull-ups · 10 band pull-aparts",
+       "Empty bar: 10 strict presses · 10 bent-over rows",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Strict Press",
+        "text": "5×4 @ 75% 1RM, rest 2 min",
+        "cue": "Glutes tight, no layback."
+       },
+       {
+        "name": "Pull superset · 4 rounds",
+        "items": [
+         "5–8 strict pull-ups (banded ok)",
+         "10/side DB rows"
+        ],
+        "cue": "Stop 1–2 reps short of failure."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "EMOM 12",
+      "name": "Shoulder Press",
+      "lines": [
+       "Odd: 10 DB push presses (2×22.5/15 kg)",
+       "Even: 12 cal row"
+      ],
+      "scale": "Pick a DB weight you can do 10 unbroken every time."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy walk",
+       "Lat stretch on the rig 45 s/side",
+       "Doorway pec stretch 45 s/side"
+      ]
+     }
+    ],
+    "S3": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row",
+       "2 rounds: 10 good mornings · 10 hip bridges · 20 s hollow hold",
+       "Empty bar: 5 RDLs · 5 hang muscle cleans",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Deadlift",
+        "text": "5×4 @ 75% 1RM, rest 2–3 min",
+        "cue": "Wedge in, push the floor away, no hitching."
+       },
+       {
+        "name": "Accessory · 3 rounds",
+        "items": [
+         "12 KB swings, crisp hips",
+         "20 s hollow hold"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "AMRAP 12",
+      "name": "Deadweight",
+      "lines": [
+       "6 deadlifts (100/70 kg)",
+       "9 box jumps (60/50 cm)",
+       "12 cal bike"
+      ],
+      "scale": "Deadlifts at about 60% of 1RM; step-ups."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy row",
+       "Pigeon 45 s/side",
+       "Child's pose 60 s"
+      ]
+     }
+    ],
+    "C": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "5 min",
+      "items": [
+       "5 min very easy on the same machine",
+       "10 leg swings/side, 10 arm circles"
+      ]
+     },
+     {
+      "id": "main",
+      "kind": "list",
+      "title": "Cardio",
+      "meta": "30–40 min",
+      "cue": "Last 5 min slightly quicker",
+      "items": [
+       "35 min zone 2"
+      ]
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "Easy walk",
+       "Calf and hip flexor stretch, 45 s/side"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "week": 3,
+   "block": "A",
+   "sessions": {
+    "S1": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row or bike",
+       "2 rounds: 10 Cossack squats · 10 glute bridges · 5 inchworms",
+       "Empty bar: 10 front squats · 5 strict presses",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Back Squat",
+        "text": "5×3 @ 80% 1RM, rest 2–3 min",
+        "cue": "Brace before every rep. Same depth every set."
+       },
+       {
+        "name": "Accessory superset · 3 rounds",
+        "items": [
+         "10/side DB Bulgarian split squats",
+         "30–45 s plank"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "EMOM 16",
+      "name": "Four Corners",
+      "lines": [
+       "Min 1: 15 cal bike or row",
+       "Min 2: 12 KB swings (24/16 kg)",
+       "Min 3: 10 DB front squats (2×22.5/15 kg)",
+       "Min 4: 8 burpees"
+      ],
+      "scale": "Keep 15 s of rest in every minute. Cut reps before you miss a minute."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy bike",
+       "Couch stretch 45 s/side",
+       "Deep squat hold 60 s"
+      ]
+     }
+    ],
+    "S2": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy bike",
+       "2 rounds: 10 PVC pass-throughs · 10 scap pull-ups · 10 band pull-aparts",
+       "Empty bar: 10 strict presses · 10 bent-over rows",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Strict Press",
+        "text": "5×3 @ 80% 1RM, rest 2 min",
+        "cue": "Glutes tight, no layback."
+       },
+       {
+        "name": "Pull superset · 4 rounds",
+        "items": [
+         "5–8 strict pull-ups (banded ok)",
+         "10/side DB rows"
+        ],
+        "cue": "Stop 1–2 reps short of failure."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "3 RFT",
+      "name": "Hellcat",
+      "lines": [
+       "400 m run",
+       "21 KB swings (24/16 kg)",
+       "12 pull-ups",
+       "Cap 14 min"
+      ],
+      "scale": "500 m row instead of run; banded pull-ups."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy walk",
+       "Lat stretch on the rig 45 s/side",
+       "Doorway pec stretch 45 s/side"
+      ]
+     }
+    ],
+    "S3": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row",
+       "2 rounds: 10 good mornings · 10 hip bridges · 20 s hollow hold",
+       "Empty bar: 5 RDLs · 5 hang muscle cleans",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Deadlift",
+        "text": "5×3 @ 80% 1RM, rest 2–3 min",
+        "cue": "Wedge in, push the floor away, no hitching."
+       },
+       {
+        "name": "Accessory · 3 rounds",
+        "items": [
+         "12 KB swings, crisp hips",
+         "20 s hollow hold"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "EMOM 15",
+      "name": "Triple Threat",
+      "lines": [
+       "Min 1: 12 cal bike",
+       "Min 2: 10 DB snatches (22.5/15 kg)",
+       "Min 3: 8 burpees"
+      ],
+      "scale": "Keep 15 s of rest every minute."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy row",
+       "Pigeon 45 s/side",
+       "Child's pose 60 s"
+      ]
+     }
+    ],
+    "C": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "5 min",
+      "items": [
+       "5 min very easy on the same machine",
+       "10 leg swings/side, 10 arm circles"
+      ]
+     },
+     {
+      "id": "main",
+      "kind": "list",
+      "title": "Cardio",
+      "meta": "30–40 min",
+      "cue": "Steady = can speak in short sentences",
+      "items": [
+       "8 × 2 min steady / 1 min easy"
+      ]
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "Easy walk",
+       "Calf and hip flexor stretch, 45 s/side"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "week": 4,
+   "block": "D",
+   "sessions": {
+    "S1": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row or bike",
+       "2 rounds: 10 Cossack squats · 10 glute bridges · 5 inchworms",
+       "Empty bar: 10 front squats · 5 strict presses",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "12 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Back Squat",
+        "text": "3×5 @ 60%, fast and crisp 1RM, rest 2–3 min",
+        "cue": "Brace before every rep. Same depth every set."
+       },
+       {
+        "name": "Accessory superset · 3 rounds",
+        "items": [
+         "10/side DB Bulgarian split squats",
+         "30–45 s plank"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "AMRAP 10",
+      "name": "Easy Spin",
+      "lines": [
+       "200 m run or 250 m row",
+       "10 air squats",
+       "10 sit-ups"
+      ],
+      "scale": "Deload: conversational pace, nothing hard."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy bike",
+       "Couch stretch 45 s/side",
+       "Deep squat hold 60 s"
+      ]
+     }
+    ],
+    "S2": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy bike",
+       "2 rounds: 10 PVC pass-throughs · 10 scap pull-ups · 10 band pull-aparts",
+       "Empty bar: 10 strict presses · 10 bent-over rows",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "12 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Strict Press",
+        "text": "3×5 @ 60%, fast and crisp 1RM, rest 2 min",
+        "cue": "Glutes tight, no layback."
+       },
+       {
+        "name": "Pull superset · 4 rounds",
+        "items": [
+         "5–8 strict pull-ups (banded ok)",
+         "10/side DB rows"
+        ],
+        "cue": "Stop 1–2 reps short of failure."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "3 ROUNDS",
+      "name": "Reset",
+      "lines": [
+       "10 ring rows",
+       "10 DB strict presses, light",
+       "200 m jog",
+       "Not for time"
+      ],
+      "scale": "Deload: easy and smooth."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy walk",
+       "Lat stretch on the rig 45 s/side",
+       "Doorway pec stretch 45 s/side"
+      ]
+     }
+    ],
+    "S3": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row",
+       "2 rounds: 10 good mornings · 10 hip bridges · 20 s hollow hold",
+       "Empty bar: 5 RDLs · 5 hang muscle cleans",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "12 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Deadlift",
+        "text": "3×5 @ 60%, fast and crisp 1RM, rest 2–3 min",
+        "cue": "Wedge in, push the floor away, no hitching."
+       },
+       {
+        "name": "Accessory · 3 rounds",
+        "items": [
+         "12 KB swings, crisp hips",
+         "20 s hollow hold"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "3 ROUNDS",
+      "name": "Recharge",
+      "lines": [
+       "300 m row",
+       "10 KB deadlifts",
+       "10 good mornings",
+       "Not for time"
+      ],
+      "scale": "Deload: smooth reps only."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy row",
+       "Pigeon 45 s/side",
+       "Child's pose 60 s"
+      ]
+     }
+    ],
+    "C": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "5 min",
+      "items": [
+       "5 min very easy on the same machine",
+       "10 leg swings/side, 10 arm circles"
+      ]
+     },
+     {
+      "id": "main",
+      "kind": "list",
+      "title": "Cardio",
+      "meta": "30–40 min",
+      "cue": "Deload: keep it truly easy",
+      "items": [
+       "25 min easy, any machine"
+      ]
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "Easy walk",
+       "Calf and hip flexor stretch, 45 s/side"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "week": 5,
+   "block": "B",
+   "sessions": {
+    "S1": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row or bike",
+       "2 rounds: 10 Cossack squats · 10 glute bridges · 5 inchworms",
+       "Empty bar: 10 front squats · 5 strict presses",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Back Squat",
+        "text": "4×4 @ 77.5% 1RM, rest 2–3 min",
+        "cue": "Brace before every rep. Same depth every set."
+       },
+       {
+        "name": "Accessory superset · 3 rounds",
+        "items": [
+         "10/side DB Bulgarian split squats",
+         "30–45 s plank"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "5 RFT",
+      "name": "Red Line",
+      "lines": [
+       "12 cal row",
+       "10 front squats (50/35 kg)",
+       "8 bar-facing burpees",
+       "Cap 18 min"
+      ],
+      "scale": "Front squats at about 50% of your 1RM."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy bike",
+       "Couch stretch 45 s/side",
+       "Deep squat hold 60 s"
+      ]
+     }
+    ],
+    "S2": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy bike",
+       "2 rounds: 10 PVC pass-throughs · 10 scap pull-ups · 10 band pull-aparts",
+       "Empty bar: 10 strict presses · 10 bent-over rows",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Strict Press",
+        "text": "4×4 @ 77.5% 1RM, rest 2 min",
+        "cue": "Glutes tight, no layback."
+       },
+       {
+        "name": "Pull superset · 4 rounds",
+        "items": [
+         "5–8 strict pull-ups (banded ok)",
+         "10/side DB rows"
+        ],
+        "cue": "Stop 1–2 reps short of failure."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "FOR TIME",
+      "name": "Press Gang",
+      "lines": [
+       "5-10-15-20-25",
+       "Push-ups",
+       "with 10 cal bike after each set",
+       "Cap 15 min"
+      ],
+      "scale": "Knee push-ups or hands on a box."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy walk",
+       "Lat stretch on the rig 45 s/side",
+       "Doorway pec stretch 45 s/side"
+      ]
+     }
+    ],
+    "S3": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row",
+       "2 rounds: 10 good mornings · 10 hip bridges · 20 s hollow hold",
+       "Empty bar: 5 RDLs · 5 hang muscle cleans",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Deadlift",
+        "text": "4×4 @ 77.5% 1RM, rest 2–3 min",
+        "cue": "Wedge in, push the floor away, no hitching."
+       },
+       {
+        "name": "Accessory · 3 rounds",
+        "items": [
+         "12 KB swings, crisp hips",
+         "20 s hollow hold"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "FOR TIME",
+      "name": "Fast Pull",
+      "lines": [
+       "21-15-9",
+       "Power cleans (52.5/35 kg)",
+       "Burpees",
+       "Cap 10 min"
+      ],
+      "scale": "Hang power cleans or DB cleans."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy row",
+       "Pigeon 45 s/side",
+       "Child's pose 60 s"
+      ]
+     }
+    ],
+    "C": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "5 min",
+      "items": [
+       "5 min very easy on the same machine",
+       "10 leg swings/side, 10 arm circles"
+      ]
+     },
+     {
+      "id": "main",
+      "kind": "list",
+      "title": "Cardio",
+      "meta": "30–40 min",
+      "cue": "Mix machines every 10 min if you like",
+      "items": [
+       "40 min zone 2"
+      ]
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "Easy walk",
+       "Calf and hip flexor stretch, 45 s/side"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "week": 6,
+   "block": "B",
+   "sessions": {
+    "S1": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row or bike",
+       "2 rounds: 10 Cossack squats · 10 glute bridges · 5 inchworms",
+       "Empty bar: 10 front squats · 5 strict presses",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Back Squat",
+        "text": "5×3 @ 82.5% 1RM, rest 2–3 min",
+        "cue": "Brace before every rep. Same depth every set."
+       },
+       {
+        "name": "Accessory superset · 3 rounds",
+        "items": [
+         "10/side DB Bulgarian split squats",
+         "30–45 s plank"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "4 × 4:00",
+      "name": "Gearbox",
+      "lines": [
+       "4 min AMRAP, 2 min rest:",
+       "10 cal bike",
+       "8 DB thrusters (2×22.5/15 kg)",
+       "6 box jumps"
+      ],
+      "scale": "Score total rounds. Same pace every interval."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy bike",
+       "Couch stretch 45 s/side",
+       "Deep squat hold 60 s"
+      ]
+     }
+    ],
+    "S2": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy bike",
+       "2 rounds: 10 PVC pass-throughs · 10 scap pull-ups · 10 band pull-aparts",
+       "Empty bar: 10 strict presses · 10 bent-over rows",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Strict Press",
+        "text": "5×3 @ 82.5% 1RM, rest 2 min",
+        "cue": "Glutes tight, no layback."
+       },
+       {
+        "name": "Pull superset · 4 rounds",
+        "items": [
+         "5–8 strict pull-ups (banded ok)",
+         "10/side DB rows"
+        ],
+        "cue": "Stop 1–2 reps short of failure."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "AMRAP 14",
+      "name": "Upper Deck",
+      "lines": [
+       "7 handstand push-ups",
+       "10 toes-to-bar",
+       "14 cal row"
+      ],
+      "scale": "Pike push-ups and hanging knee raises."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy walk",
+       "Lat stretch on the rig 45 s/side",
+       "Doorway pec stretch 45 s/side"
+      ]
+     }
+    ],
+    "S3": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row",
+       "2 rounds: 10 good mornings · 10 hip bridges · 20 s hollow hold",
+       "Empty bar: 5 RDLs · 5 hang muscle cleans",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Deadlift",
+        "text": "5×3 @ 82.5% 1RM, rest 2–3 min",
+        "cue": "Wedge in, push the floor away, no hitching."
+       },
+       {
+        "name": "Accessory · 3 rounds",
+        "items": [
+         "12 KB swings, crisp hips",
+         "20 s hollow hold"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "4 RFT",
+      "name": "Hill Repeats",
+      "lines": [
+       "400 m run",
+       "15 KB swings (24/16 kg)",
+       "10 toes-to-bar",
+       "Cap 18 min"
+      ],
+      "scale": "Hanging knee raises; 500 m row."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy row",
+       "Pigeon 45 s/side",
+       "Child's pose 60 s"
+      ]
+     }
+    ],
+    "C": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "5 min",
+      "items": [
+       "5 min very easy on the same machine",
+       "10 leg swings/side, 10 arm circles"
+      ]
+     },
+     {
+      "id": "main",
+      "kind": "list",
+      "title": "Cardio",
+      "meta": "30–40 min",
+      "cue": "Hard = 8/10 effort, hold the same pace every rep",
+      "items": [
+       "6 × 3 min hard / 2 min easy"
+      ]
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "Easy walk",
+       "Calf and hip flexor stretch, 45 s/side"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "week": 7,
+   "block": "B",
+   "sessions": {
+    "S1": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row or bike",
+       "2 rounds: 10 Cossack squats · 10 glute bridges · 5 inchworms",
+       "Empty bar: 10 front squats · 5 strict presses",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Back Squat",
+        "text": "4×2 @ 87.5% 1RM, rest 2–3 min",
+        "cue": "Brace before every rep. Same depth every set."
+       },
+       {
+        "name": "Accessory superset · 3 rounds",
+        "items": [
+         "10/side DB Bulgarian split squats",
+         "30–45 s plank"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "AMRAP 15",
+      "name": "Long Haul",
+      "lines": [
+       "12 DB walking lunges (2×22.5/15 kg)",
+       "10 box jumps (60/50 cm)",
+       "8 hang power cleans (52.5/35 kg)",
+       "12 cal row"
+      ],
+      "scale": "Step-ups for box jumps; DB hang cleans if the barbell slows you down."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy bike",
+       "Couch stretch 45 s/side",
+       "Deep squat hold 60 s"
+      ]
+     }
+    ],
+    "S2": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy bike",
+       "2 rounds: 10 PVC pass-throughs · 10 scap pull-ups · 10 band pull-aparts",
+       "Empty bar: 10 strict presses · 10 bent-over rows",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Strict Press",
+        "text": "4×2 @ 87.5% 1RM, rest 2 min",
+        "cue": "Glutes tight, no layback."
+       },
+       {
+        "name": "Pull superset · 4 rounds",
+        "items": [
+         "5–8 strict pull-ups (banded ok)",
+         "10/side DB rows"
+        ],
+        "cue": "Stop 1–2 reps short of failure."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "5 × 3:00",
+      "name": "Grip Shift",
+      "lines": [
+       "3 min on, 1 min off:",
+       "12 DB snatches (22.5/15 kg)",
+       "8 chest-to-bar pull-ups",
+       "Max cal row in the time left"
+      ],
+      "scale": "Score total calories. Pull-ups or ring rows."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy walk",
+       "Lat stretch on the rig 45 s/side",
+       "Doorway pec stretch 45 s/side"
+      ]
+     }
+    ],
+    "S3": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row",
+       "2 rounds: 10 good mornings · 10 hip bridges · 20 s hollow hold",
+       "Empty bar: 5 RDLs · 5 hang muscle cleans",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Deadlift",
+        "text": "4×2 @ 87.5% 1RM, rest 2–3 min",
+        "cue": "Wedge in, push the floor away, no hitching."
+       },
+       {
+        "name": "Accessory · 3 rounds",
+        "items": [
+         "12 KB swings, crisp hips",
+         "20 s hollow hold"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "CHIPPER",
+      "name": "Long Pull",
+      "lines": [
+       "For time:",
+       "50 cal row",
+       "40 KB swings (24/16 kg)",
+       "30 sit-ups",
+       "20 DB snatches (22.5/15 kg)",
+       "10 deadlifts (100/70 kg)",
+       "Cap 20 min"
+      ],
+      "scale": "Scale reps by a third if the cap looks out of reach."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy row",
+       "Pigeon 45 s/side",
+       "Child's pose 60 s"
+      ]
+     }
+    ],
+    "C": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "5 min",
+      "items": [
+       "5 min very easy on the same machine",
+       "10 leg swings/side, 10 arm circles"
+      ]
+     },
+     {
+      "id": "main",
+      "kind": "list",
+      "title": "Cardio",
+      "meta": "30–40 min",
+      "cue": "Then 10 min easy",
+      "items": [
+       "10 × 1 min fast / 1 min easy"
+      ]
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "Easy walk",
+       "Calf and hip flexor stretch, 45 s/side"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "week": 8,
+   "block": "T",
+   "sessions": {
+    "S1": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row or bike",
+       "2 rounds: 10 Cossack squats · 10 glute bridges · 5 inchworms",
+       "Empty bar: 10 front squats · 5 strict presses",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Back Squat",
+        "text": "Build to a heavy 3 (RPE 9), then 1×3 @ 90% of it 1RM, rest 2–3 min",
+        "cue": "Brace before every rep. Same depth every set."
+       },
+       {
+        "name": "Accessory superset · 3 rounds",
+        "items": [
+         "10/side DB Bulgarian split squats",
+         "30–45 s plank"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "FOR TIME",
+      "name": "Ladder 21 (retest)",
+      "lines": [
+       "21-15-9",
+       "Thrusters (43/30 kg)",
+       "Cal row",
+       "Cap 10 min"
+      ],
+      "scale": "Same load as Week 2. Compare your time."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy bike",
+       "Couch stretch 45 s/side",
+       "Deep squat hold 60 s"
+      ]
+     }
+    ],
+    "S2": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy bike",
+       "2 rounds: 10 PVC pass-throughs · 10 scap pull-ups · 10 band pull-aparts",
+       "Empty bar: 10 strict presses · 10 bent-over rows",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Strict Press",
+        "text": "Build to a heavy 3 (RPE 9), then 1×3 @ 90% of it 1RM, rest 2 min",
+        "cue": "Glutes tight, no layback."
+       },
+       {
+        "name": "Pull superset · 4 rounds",
+        "items": [
+         "5–8 strict pull-ups (banded ok)",
+         "10/side DB rows"
+        ],
+        "cue": "Stop 1–2 reps short of failure."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "AMRAP 10",
+      "name": "Pulley (retest)",
+      "lines": [
+       "5 pull-ups",
+       "10 push-ups",
+       "15 air squats"
+      ],
+      "scale": "Same scaling as Week 1. Compare rounds."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy walk",
+       "Lat stretch on the rig 45 s/side",
+       "Doorway pec stretch 45 s/side"
+      ]
+     }
+    ],
+    "S3": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "10 min",
+      "items": [
+       "3 min easy row",
+       "2 rounds: 10 good mornings · 10 hip bridges · 20 s hollow hold",
+       "Empty bar: 5 RDLs · 5 hang muscle cleans",
+       "Build to your first working set in 3–4 jumps"
+      ]
+     },
+     {
+      "id": "str",
+      "kind": "lifts",
+      "title": "Strength",
+      "meta": "20 min",
+      "cue": "Percentages are of your 1RM (or a recent heavy 3 × 1.1).",
+      "lifts": [
+       {
+        "name": "Deadlift",
+        "text": "Build to a heavy 3 (RPE 9), then 1×3 @ 90% of it 1RM, rest 2–3 min",
+        "cue": "Wedge in, push the floor away, no hitching."
+       },
+       {
+        "name": "Accessory · 3 rounds",
+        "items": [
+         "12 KB swings, crisp hips",
+         "20 s hollow hold"
+        ],
+        "cue": "Rest 60 s between rounds."
+       }
+      ]
+     },
+     {
+      "id": "wod",
+      "kind": "wod",
+      "title": "MetCon",
+      "meta": "15 min",
+      "format": "3 RFT",
+      "name": "Swing Shift (retest)",
+      "lines": [
+       "500 m row",
+       "21 KB swings (24/16 kg)",
+       "12 sit-ups",
+       "Cap 14 min"
+      ],
+      "scale": "Same scaling as Week 1. Compare your time."
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "3 min easy row",
+       "Pigeon 45 s/side",
+       "Child's pose 60 s"
+      ]
+     }
+    ],
+    "C": [
+     {
+      "id": "warm",
+      "kind": "list",
+      "title": "Warm-up",
+      "meta": "5 min",
+      "items": [
+       "5 min very easy on the same machine",
+       "10 leg swings/side, 10 arm circles"
+      ]
+     },
+     {
+      "id": "main",
+      "kind": "list",
+      "title": "Cardio",
+      "meta": "30–40 min",
+      "cue": "Log the time; compare it with next block",
+      "items": [
+       "2 km row or 5 km run time trial"
+      ]
+     },
+     {
+      "id": "cool",
+      "kind": "list",
+      "title": "Cooldown",
+      "meta": "5 min",
+      "items": [
+       "Easy walk",
+       "Calf and hip flexor stretch, 45 s/side"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
