@@ -32,9 +32,10 @@ function matchesEquipment(m, equipment) {
   return m.equipment.includes(equipment);
 }
 
-// Every filter is optional; the ones that are set must all match.
+// Every filter is optional; the ones that are set must all match. With a pattern set,
+// movements that have it as their main pattern come first.
 export function filterMovements(list, { query = "", pattern = null, equipment = null } = {}) {
-  return list.filter(
-    (m) => matchesQuery(m, query) && (!pattern || m.patterns.includes(pattern)) && (!equipment || matchesEquipment(m, equipment)),
-  );
+  const found = list.filter((m) => matchesQuery(m, query) && (!equipment || matchesEquipment(m, equipment)));
+  if (!pattern) return found;
+  return [...found.filter((m) => m.patterns[0] === pattern), ...found.filter((m) => m.patterns.indexOf(pattern) > 0)];
 }

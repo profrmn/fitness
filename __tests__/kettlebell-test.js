@@ -126,13 +126,19 @@ describe("Movements filters", () => {
 
   test("equipment combines with pattern and search", () => {
     expect(filterMovements(MOVEMENTS, { equipment: "kettlebell" })).toEqual(kettlebell);
-    expect(filterMovements(MOVEMENTS, { equipment: "kettlebell", pattern: "core" })).toEqual(kbCore);
+    expect(ids(filterMovements(MOVEMENTS, { equipment: "kettlebell", pattern: "core" })).sort()).toEqual(ids(kbCore).sort());
     expect(ids(filterMovements(MOVEMENTS, { equipment: "kettlebell", pattern: "core", query: "chop" }))).toEqual([
       "kb-woodchop-high-low",
       "kb-woodchop-low-high",
     ]);
     const core = ids(filterMovements(MOVEMENTS, { pattern: "core" }));
     expect(core).toEqual(expect.arrayContaining([...ids(kbCore), "sit-up"]));
+  });
+
+  test("a pattern filter lists movements with that main pattern first", () => {
+    const main = filterMovements(MOVEMENTS, { pattern: "core" }).map((m) => m.patterns[0] === "core");
+    expect(main).toContain(false);
+    expect(main.lastIndexOf(true)).toBeLessThan(main.indexOf(false));
   });
 
   test("bodyweight lists only movements without equipment", () => {
