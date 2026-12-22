@@ -24,6 +24,15 @@ More: [name validation](docs/screenshots/17-movement-form-validation.png) ·
 [hidden built-ins](docs/screenshots/22-builtin-hidden.png) ·
 [editing a movement](docs/screenshots/26-movement-form-edit.png)
 
+## Live web preview
+
+**<https://profrmn.github.io/fitness/>**: the app in your browser, with data saved in that browser only.
+
+Every push to `main` redeploys it (`.github/workflows/deploy-pages.yml`). One-time setup:
+in the GitHub repo, set **Settings → Pages → Source** to **GitHub Actions**, then re-run the
+workflow from the Actions tab if it already failed. The `/fitness` subpath comes from
+`experiments.baseUrl` in `app.json`; change it if you rename the repo or use a custom domain.
+
 ## Run it on your phone
 
 1. Install Node 20 or newer, and the **Expo Go** app on your phone (App Store / Play Store).
