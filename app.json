@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Training Plan",
+    "slug": "training-plan-v5",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#0A0B0E",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.example.trainingplan"
+    },
+    "android": {
+      "package": "com.example.trainingplan",
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0B0E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}
