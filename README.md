@@ -90,7 +90,8 @@ keeps them in line after an SDK upgrade).
 
 All code is in `src/generator/`, pure JavaScript with no network access.
 
-1. **Movement database** (`movements.js`): about 90 movements, each tagged with movement
+1. **Movement database** (`movements.js`): about 135 movements (58 with a
+   kettlebell, covering every pattern), each tagged with movement
    patterns (squat, hinge, single leg, vertical/horizontal press and pull, Olympic,
    core, carry, jump, cardio), modality (weightlifting, gymnastics, cardio), required
    equipment, skill level (1–3), roles (strength, accessory, MetCon, skill, core), unit
@@ -137,6 +138,9 @@ strength block, reroll, multi-week plan), custom movements still obey equipment 
 skill filters, hidden built-ins are never picked (any block, focus, duration, reroll or
 plan, even when a plan tries to lock that lift), deleting a custom movement removes it
 from the pool and from new workouts and rerolls, plus validation and persistence.
+`kettlebell-test.js` checks the tags and real bell sizes of the built-in kettlebell
+movements, their coverage of every pattern, their use by the generator, and the
+Movements filters.
 
 ## Custom movements
 
@@ -155,8 +159,10 @@ Open **Generate → Movements**.
   built-in or custom movement; the check ignores case, spaces, punctuation and plurals
   ("push ups" matches *Push-up*). At least one pattern and one use are required; loads
   must be 0–400 kg.
-- **Built-in**: search the 88 built-in movements, filter by pattern, and switch any of
-  them to *Hidden*. **Hidden only** lists what you've hidden; **Show all** restores them.
+- **Built-in**: search the 134 built-in movements, filter by equipment (Kettlebell,
+  Bodyweight, Barbell and so on) and by pattern, and switch any of them to *Hidden*. The
+  filters combine with each other and with search, so Kettlebell + Core lists every
+  kettlebell core movement. **Hidden only** lists what you've hidden; **Show all** restores them.
 
 How it plugs in: custom records are stored as entered (`customMovements`) and turned
 into the same shape as a built-in movement (`src/generator/custom.js`). Every

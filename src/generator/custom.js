@@ -135,7 +135,10 @@ export function validateDraft(draft, existing = [], excludeId = null) {
     const key = nameKey(name);
     const builtIn = MOVEMENTS.find((m) => nameKey(m.name) === key || nameKey(m.many) === key);
     const mine = existing.find((r) => r.id !== excludeId && (nameKey(r.name) === key || nameKey(pluralize(r.name)) === key));
-    if (builtIn) errors.name = `"${builtIn.name}" is already in the built-in list.`;
+    // A built-in added in an app update may share a name the user already took.
+    const current = existing.find((r) => r.id === excludeId);
+    const keepsName = !!current && nameKey(current.name) === key;
+    if (builtIn && !keepsName) errors.name = `"${builtIn.name}" is already in the built-in list.`;
     else if (mine) errors.name = `You already have "${mine.name}".`;
   }
   const patterns = draft.patterns || [];
