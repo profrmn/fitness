@@ -12,6 +12,9 @@ import {
   INTENSITIES,
   LEVELS,
   PLAN_LENGTHS,
+  PRESETS,
+  activePreset,
+  applyPreset,
   generatePlan,
   generateWorkout,
   newSeed,
@@ -66,6 +69,72 @@ function PoolSummary({ onOpen }) {
         </View>
       )}
     </Pressable>
+  );
+}
+
+function PresetStrip({ prefs, onPick, hint }) {
+  const { C } = useTheme();
+  const active = activePreset(prefs);
+  return (
+    <View style={{ marginBottom: 14 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+        <Txt v="label" color={C.hotInk}>
+          Where are you training?
+        </Txt>
+        {active.id === "custom" ? (
+          <Txt v="label" muted accessibilityLabel="Custom equipment settings">
+            Custom
+          </Txt>
+        ) : null}
+      </View>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
+        {PRESETS.map((p) => {
+          const sel = active.id === p.id;
+          return (
+            <Pressable
+              key={p.id}
+              onPress={() => {
+                impact();
+                onPick(p.id);
+              }}
+              accessibilityRole="button"
+              accessibilityState={{ selected: sel }}
+              accessibilityLabel={`${p.label}. ${p.hint}`}
+              style={({ pressed }) => ({
+                flexGrow: 1,
+                flexBasis: "46%",
+                minHeight: 72,
+                borderRadius: 16,
+                borderWidth: 1.5,
+                borderColor: sel ? C.ink : C.line,
+                backgroundColor: sel ? C.ink : C.surface,
+                paddingHorizontal: 14,
+                paddingVertical: 12,
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 10,
+                opacity: pressed ? 0.8 : 1,
+              })}
+            >
+              <Icon name={p.icon} size={24} color={sel ? C.bg : C.hotInk} />
+              <View style={{ flex: 1 }}>
+                <Txt v="strong" color={sel ? C.bg : C.ink} numberOfLines={1}>
+                  {p.label}
+                </Txt>
+                <Txt v="small" color={sel ? C.bg : C.muted} numberOfLines={2} style={{ fontSize: 12, lineHeight: 15 }}>
+                  {p.hint}
+                </Txt>
+              </View>
+            </Pressable>
+          );
+        })}
+      </View>
+      {hint ? (
+        <Txt v="small" muted style={{ marginTop: 8 }}>
+          {hint}
+        </Txt>
+      ) : null}
+    </View>
   );
 }
 
@@ -144,6 +213,18 @@ function Controls({ prefs, setPrefs, onOpenMovements }) {
         })}
       </View>
 
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 12 }}>
+        <Chip
+          label="Small space (hotel-friendly)"
+          icon={prefs.smallSpace ? "check" : "plus"}
+          selected={prefs.smallSpace}
+          onPress={() => setPrefs({ smallSpace: !prefs.smallSpace })}
+        />
+      </View>
+      <Txt v="small" muted style={{ marginTop: 6 }}>
+        Small space skips runs, shuttles, walking lunges and big jumps.
+      </Txt>
+
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 18 }}>
         <Chip
           label={prefs.cooldown ? "Cooldown included" : "No cooldown"}
@@ -167,12 +248,18 @@ function BuildView({ onSaved, onOpenMovements }) {
 
   const setPrefs = (patch) => setState((s) => ({ ...s, genPrefs: { ...s.genPrefs, ...patch } }));
   const setDraft = (d) => setState((s) => ({ ...s, draft: d }));
-  const generate = () => {
+  const generate = (p = prefs) => {
     impact();
-    setDraft(generateWorkout({ ...prefs, ...movementLibrary(state) }, newSeed()));
+    setDraft(generateWorkout({ ...p, ...movementLibrary(state) }, newSeed()));
     setEditing(false);
     if (scroll.current) scroll.current.scrollTo({ y: 0, animated: true });
   };
+  const pickPreset = (id) => {
+    const next = applyPreset(prefs, id);
+    setState((s) => ({ ...s, genPrefs: next }));
+    generate(next);
+  };
+  const preset = activePreset(prefs);
   const save = () => {
     const item = toLibraryEntry(draft);
     setState((s) => ({ ...s, draft: null, library: [item, ...s.library] }));
@@ -181,6 +268,7 @@ function BuildView({ onSaved, onOpenMovements }) {
 
   return (
     <ScrollView ref={scroll} contentContainerStyle={{ padding: 18, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      <PresetStrip prefs={prefs} onPick={pickPreset} hint={editing || !draft ? "Tap one to generate right away, then adjust below and generate again." : null} />
       {editing || !draft ? (
         <Controls prefs={prefs} setPrefs={setPrefs} onOpenMovements={onOpenMovements} />
       ) : (
@@ -190,13 +278,18 @@ function BuildView({ onSaved, onOpenMovements }) {
               {prefs.duration} min · {label(FOCI, prefs.focus)} · {label(INTENSITIES, prefs.intensity)}
             </Txt>
             <Txt v="small" muted numberOfLines={1}>
-              {label(LEVELS, prefs.level)} · {equipmentSummary(prefs.equipment)}
+              {label(LEVELS, prefs.level)} · {equipmentSummary(prefs.equipment, prefs.smallSpace)}
             </Txt>
           </View>
           <GhostButton label="Edit" icon="list" onPress={() => setEditing(true)} accessibilityLabel="Edit settings" />
         </Card>
       )}
-      <GradientButton label={draft ? "Generate new" : "Generate workout"} icon="bolt" onPress={generate} style={{ marginTop: 14 }} />
+      <GradientButton
+        label={draft ? "Generate new" : preset.id === "custom" ? "Generate workout" : `Generate ${preset.label} workout`}
+        icon="bolt"
+        onPress={() => generate()}
+        style={{ marginTop: 14 }}
+      />
 
       {draft ? (
         <View style={{ marginTop: 26 }}>
@@ -208,10 +301,10 @@ function BuildView({ onSaved, onOpenMovements }) {
           </Txt>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
             <MetaPill text={draft.subtitle} icon="bolt" />
-            <MetaPill text={equipmentSummary(draft.options.equipment)} icon="dumbbell" />
+            <MetaPill text={equipmentSummary(draft.options.equipment, draft.options.smallSpace)} icon="dumbbell" />
           </View>
           <View style={{ flexDirection: "row", gap: 10, marginTop: 14, marginBottom: 14 }}>
-            <GhostButton label="Shuffle all" icon="shuffle" onPress={generate} style={{ flex: 1 }} />
+            <GhostButton label="Shuffle all" icon="shuffle" onPress={() => generate()} style={{ flex: 1 }} />
             <GradientButton label="Save & start" icon="bookmark" small onPress={save} style={{ flex: 1 }} />
           </View>
           <Txt v="small" muted style={{ marginBottom: 12 }}>
@@ -347,12 +440,17 @@ function PlansView({ onOpenTrain }) {
       .map((p) => ({
         id: p.id,
         name: p.name,
-        sub: `${formatDate(p.createdAt)} · ${p.options.duration} min · ${label(INTENSITIES, p.options.intensity)} · ${equipmentSummary(p.options.equipment)}`,
+        sub: `${formatDate(p.createdAt)} · ${p.options.duration} min · ${label(INTENSITIES, p.options.intensity)} · ${equipmentSummary(p.options.equipment, p.options.smallSpace)}`,
       })),
   );
 
   return (
     <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 40 }}>
+      <PresetStrip
+        prefs={prefs}
+        onPick={(id) => setState((s) => ({ ...s, genPrefs: applyPreset(s.genPrefs, id) }))}
+        hint="The plan is built for this setup. Travelling? Pick Travel / Hotel for a bodyweight, small-space plan."
+      />
       <Card>
         <Txt v="h2">Generate a multi-week plan</Txt>
         <Txt v="small" muted style={{ marginTop: 4 }}>

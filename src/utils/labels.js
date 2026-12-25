@@ -4,10 +4,12 @@ export const formatDate = (ts) => new Date(ts).toLocaleDateString(undefined, { w
 
 export const labelOf = (list, id) => (list.find((x) => x.id === id) || {}).label;
 
-export function equipmentSummary(equipment) {
-  if (!equipment.length) return "Bodyweight only";
-  if (equipment.length === ALL_EQUIPMENT.length) return "Full gym";
-  return equipment.map((e) => labelOf(EQUIPMENT, e)).join(", ");
+export function equipmentSummary(equipment, smallSpace = false) {
+  let text;
+  if (!equipment.length) text = "Bodyweight only";
+  else if (equipment.length === ALL_EQUIPMENT.length) text = "Full gym";
+  else text = equipment.map((e) => labelOf(EQUIPMENT, e)).join(", ");
+  return smallSpace ? `${text} · small space` : text;
 }
 
 // A library entry: a generated workout plus its own id, timestamp, ticks and logs.
