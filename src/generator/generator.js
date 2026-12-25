@@ -32,6 +32,7 @@ export const DEFAULT_OPTIONS = {
   intensity: 2,
   level: 2,
   equipment: ALL_EQUIPMENT,
+  smallSpace: false,
   cooldown: true,
 };
 
@@ -76,6 +77,7 @@ export function normalizeOptions(o = {}) {
   opts.level = clamp(Math.round(Number(opts.level) || 2), 1, 3);
   if (!FOCUS_PATTERNS[opts.focus]) opts.focus = "full";
   opts.equipment = (opts.equipment || []).filter((e) => ALL_EQUIPMENT.includes(e));
+  opts.smallSpace = opts.smallSpace === true;
   opts.cooldown = opts.cooldown !== false;
   opts.custom = Array.isArray(opts.custom) ? opts.custom.filter((x) => x && typeof x === "object") : [];
   opts.disabled = Array.isArray(opts.disabled) ? opts.disabled.filter((x) => typeof x === "string") : [];
@@ -98,10 +100,11 @@ export function budget(opts) {
 }
 
 // Movements the generator may pick for these options: built-ins the user hasn't hidden
-// plus their custom movements, filtered by equipment and skill level.
+// plus their custom movements, filtered by equipment, skill level and, in small-space
+// mode (a hotel room), by whether the movement needs room to travel or lands hard.
 export function movementPool(opts, db = buildDb(opts)) {
   const equip = new Set(opts.equipment);
-  return db.list.filter((m) => m.skill <= opts.level && isAvailable(m, equip));
+  return db.list.filter((m) => m.skill <= opts.level && isAvailable(m, equip) && !(opts.smallSpace && m.space === "large"));
 }
 
 const STRENGTH_PATTERN_WEIGHT = {
@@ -543,6 +546,16 @@ function prepItem(m, role) {
   return `${formatQty(qty, m)}${m.load ? ", light" : warm ? "" : ", easy"}`;
 }
 
+// Drills that need a PVC pipe, a band or a bar; skipped when there is no gear to hand.
+const GEAR_DRILL = /\b(PVC|band|empty-bar)\b/i;
+
+function drillsFor(ctx, pattern) {
+  const all = DRILLS[pattern];
+  if (ctx.opts.equipment.length && !ctx.opts.smallSpace) return all;
+  const bare = all.filter((d) => !GEAR_DRILL.test(d));
+  return bare.length ? bare : all;
+}
+
 function buildWarmup(ctx, seed, { main, wod }) {
   const { b } = ctx;
   const rng = createRng(seed);
@@ -551,15 +564,18 @@ function buildWarmup(ctx, seed, { main, wod }) {
   const items = [
     mono
       ? `${primer} min easy ${PRIMERS[mono.id]}, building the pace each minute`
-      : `${primer} min: alternate 30 s jumping jacks and 30 s shuttle runs, easy`,
+      : ctx.opts.smallSpace
+        ? `${primer} min: alternate 30 s jumping jacks and 30 s high knees in place, easy`
+        : `${primer} min: alternate 30 s jumping jacks and 30 s shuttle runs, easy`,
   ];
   const patterns = [...new Set([...(main ? main.patterns : []), ...(wod ? wod.patterns : [])])].filter((p) => DRILLS[p]);
   const mine = prepPool(ctx, "warmup");
   const usedMine = new Set();
   const drills = patterns.slice(0, 3).map((p) => {
     const own = mine.filter((m) => primaryPattern(m) === p && !usedMine.has(m));
-    if (!own.length) return rng.pick(DRILLS[p]);
-    const pick = rng.weighted([...DRILLS[p], ...own], (x) => (typeof x === "string" ? 1 : 2));
+    const stock = drillsFor(ctx, p);
+    if (!own.length) return rng.pick(stock);
+    const pick = rng.weighted([...stock, ...own], (x) => (typeof x === "string" ? 1 : 2));
     if (typeof pick === "string") return pick;
     usedMine.add(pick);
     return prepItem(pick, "warmup");

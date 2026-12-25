@@ -24,6 +24,12 @@ More: [name validation](docs/screenshots/17-movement-form-validation.png) ·
 [hidden built-ins](docs/screenshots/22-builtin-hidden.png) ·
 [editing a movement](docs/screenshots/26-movement-form-edit.png)
 
+**Travelling or training at home?** The Generate tab opens with one-tap presets: **Travel / Hotel**
+(no gear, nothing that needs room to run or land hard), **Home** (bodyweight), **Home + KB**
+(bodyweight and a kettlebell) and **Full Gym** (all equipment back on). Tap one and a workout is
+generated right away; change duration, focus or intensity afterwards. See
+[the Travel / Hotel preset](docs/screenshots/27-travel-preset.png).
+
 ## Live web preview
 
 **<https://profrmn.github.io/fitness/>**: the app in your browser, with data saved in that browser only.

@@ -77,7 +77,7 @@ export default function WorkoutDetail({ id, onBack, onOpen }) {
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 8, marginBottom: 16 }}>
         <MetaPill text={w.subtitle} icon="bolt" />
-        <MetaPill text={equipmentSummary(w.options.equipment)} icon="dumbbell" />
+        <MetaPill text={equipmentSummary(w.options.equipment, w.options.smallSpace)} icon="dumbbell" />
       </View>
 
       <SectionList sections={w.sections} isDone={(sid) => !!w.done[sid]} onToggle={toggle} getLog={getLog} setLog={setLog} />
