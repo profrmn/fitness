@@ -68,12 +68,6 @@ const EXTRA_SUBS = {
     note: "or backward incline walk",
     cue: "Lean slightly back, short steps, quiet knees. Swap for a backward incline treadmill walk if needed.",
   },
-  "banded-tke": {
-    name: "Banded TKE",
-    equipment: [],
-    note: "short-range quads",
-    cue: "Band behind the knee, small terminal knee extensions, squeeze the quad at lockout.",
-  },
   "db-box-step-up": {
     name: "DB Box Step-up",
     equipment: ["dumbbell", "box"],
@@ -237,7 +231,7 @@ const RULES = [
     skip: /high[- ]box|spanish|vertical shins/i,
   },
   { family: "frontsquat", re: /\bfront[- ]squats?\b/gi, skip: /high[- ]box|spanish|vertical shins/i },
-  { family: "squat", re: /\bsquats?\b/gi, skip: /high[- ]box|spanish|vertical shins|wall[- ]sit|terminal knee|\btkes?\b/i },
+  { family: "squat", re: /\bsquats?\b/gi, skip: /high[- ]box|spanish|vertical shins|wall[- ]sit/i },
   { family: "run", re: /\b(?:shuttle[- ]runs?|runs?|running|jog(?:ging)?|sprints?)\b/gi },
   { family: "rope", re: /\b(?:double|single)[- ]unders?\b|\bjump(?:ing)?[- ]rope\b|\bskipping rope\b/gi },
   { family: "jacks", re: /\bjumping[- ]jacks?\b|\bhigh[- ]knees\b/gi },

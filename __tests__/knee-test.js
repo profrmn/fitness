@@ -327,7 +327,6 @@ describe("text matching", () => {
       "DB Box Step-up",
       "Short-Range Split Squat",
       "Assisted Reverse Lunge",
-      "Banded TKE",
       "Reverse Sled Drag",
     ].forEach((t) => expect(kneeSubsForText(t)).toEqual([]));
   });
