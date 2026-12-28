@@ -14,8 +14,8 @@ function useKneeColors() {
     : { ink: "#14702F", bg: "rgba(34,160,75,0.10)", line: "rgba(34,160,75,0.55)" };
 }
 
-// The swap shown right under a movement: "Knee-friendly: Romanian Deadlift". When one line
-// names several knee-stressing movements, each swap says which movement it replaces.
+// The swap shown right under a movement: "Knee-friendly: High Box Squat · vertical shins".
+// When one line names several knee-stressing movements, each swap says which it replaces.
 export function KneeSub({ subs }) {
   const { C } = useTheme();
   const K = useKneeColors();
@@ -23,37 +23,45 @@ export function KneeSub({ subs }) {
   const many = subs.length > 1;
   return (
     <View style={{ marginTop: 6, gap: 6 }}>
-      {subs.map((s) => (
-        <View
-          key={s.family}
-          accessibilityLabel={`Knee-friendly substitute: ${s.sub.name}${many ? ` for ${s.label}` : ""}`}
-          style={{
-            flexDirection: "row",
-            alignItems: "flex-start",
-            gap: 8,
-            backgroundColor: K.bg,
-            borderColor: K.line,
-            borderWidth: 1,
-            borderRadius: 12,
-            paddingHorizontal: 10,
-            paddingVertical: 7,
-          }}
-        >
-          <View style={{ marginTop: 2 }}>
-            <Icon name="heart" size={16} color={K.ink} strokeWidth={2.4} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Txt v="small" style={{ fontSize: 15, lineHeight: 21 }} color={C.ink}>
-              <Txt v="label" color={K.ink} style={{ fontSize: 11 }}>
-                {many ? `${s.label} → ` : "Knee-friendly: "}
+      {subs.map((s) => {
+        const note = s.sub.note ? ` · ${s.sub.note}` : "";
+        return (
+          <View
+            key={s.family}
+            accessibilityLabel={`Knee-friendly substitute: ${s.sub.name}${s.sub.note ? `, ${s.sub.note}` : ""}${many ? ` for ${s.label}` : ""}`}
+            style={{
+              flexDirection: "row",
+              alignItems: "flex-start",
+              gap: 8,
+              backgroundColor: K.bg,
+              borderColor: K.line,
+              borderWidth: 1,
+              borderRadius: 12,
+              paddingHorizontal: 10,
+              paddingVertical: 7,
+            }}
+          >
+            <View style={{ marginTop: 2 }}>
+              <Icon name="heart" size={16} color={K.ink} strokeWidth={2.4} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Txt v="small" style={{ fontSize: 15, lineHeight: 21 }} color={C.ink}>
+                <Txt v="label" color={K.ink} style={{ fontSize: 11 }}>
+                  {many ? `${s.label} → ` : "Knee-friendly: "}
+                </Txt>
+                <Txt v="strong" style={{ fontSize: 15, lineHeight: 21 }}>
+                  {s.sub.name}
+                </Txt>
+                {note ? (
+                  <Txt v="small" muted style={{ fontSize: 13, lineHeight: 21 }}>
+                    {note}
+                  </Txt>
+                ) : null}
               </Txt>
-              <Txt v="strong" style={{ fontSize: 15, lineHeight: 21 }}>
-                {s.sub.name}
-              </Txt>
-            </Txt>
+            </View>
           </View>
-        </View>
-      ))}
+        );
+      })}
     </View>
   );
 }
