@@ -7,6 +7,9 @@ import SectionList from "../components/SectionList";
 import { ProgressRing } from "../components/Progress";
 import { MetaPill } from "../components/SectionCard";
 import { GhostButton, IconButton } from "../components/ui";
+import { GoalPills } from "../components/Goals";
+import { KneeToggle } from "../components/Knee";
+import { countKneeSwaps } from "../generator/knee";
 import { equipmentSummary, formatDate, toLibraryEntry } from "../utils/labels";
 
 export default function WorkoutDetail({ id, onBack, onOpen }) {
@@ -80,7 +83,23 @@ export default function WorkoutDetail({ id, onBack, onOpen }) {
         <MetaPill text={equipmentSummary(w.options.equipment, w.options.smallSpace)} icon="dumbbell" />
       </View>
 
-      <SectionList sections={w.sections} isDone={(sid) => !!w.done[sid]} onToggle={toggle} getLog={getLog} setLog={setLog} />
+      {w.options.goal && (w.options.goal !== "fitness" || (w.options.targets || []).length) ? (
+        <GoalPills options={w.options} style={{ marginTop: -8, marginBottom: 16 }} />
+      ) : null}
+      <KneeToggle
+        on={state.kneeSubs}
+        onChange={(v) => setState((s) => ({ ...s, kneeSubs: v }))}
+        count={state.kneeSubs ? countKneeSwaps(w.sections, { equipment: w.options.equipment, custom: state.customMovements }) : null}
+        style={{ marginBottom: 14 }}
+      />
+      <SectionList
+        equipment={w.options.equipment}
+        sections={w.sections}
+        isDone={(sid) => !!w.done[sid]}
+        onToggle={toggle}
+        getLog={getLog}
+        setLog={setLog}
+      />
       <GhostButton label="Do it again (new log)" icon="refresh" onPress={again} style={{ marginTop: 4 }} />
     </ScrollView>
   );

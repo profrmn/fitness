@@ -1,6 +1,7 @@
 import { DEFAULT_OPTIONS } from "../generator/generator";
 import { toMovement } from "../generator/custom";
 import { MOVEMENT_BY_ID } from "../generator/movements";
+import { normalizeGoal, normalizeTargets } from "../generator/goals";
 
 export const STORE_KEY = "forge:v2:state";
 export const LEGACY_KEY = "plan-v5.1:state";
@@ -22,6 +23,7 @@ export const EMPTY = {
   disabledMovements: [],
   genPrefs: { ...DEFAULT_OPTIONS, planWeeks: 8, planCardio: true },
   themePref: "dark",
+  kneeSubs: false,
   migratedFrom: null,
 };
 
@@ -51,6 +53,9 @@ function sanitize(s) {
     ? [...new Set(out.disabledMovements.filter((id) => typeof id === "string" && MOVEMENT_BY_ID[id]))]
     : [];
   out.genPrefs = { ...EMPTY.genPrefs, ...(isObj(s.genPrefs) ? s.genPrefs : {}) };
+  out.genPrefs.goal = normalizeGoal(out.genPrefs.goal);
+  out.genPrefs.targets = normalizeTargets(out.genPrefs.targets);
+  out.kneeSubs = out.kneeSubs === true;
   if (out.activePlan !== BASE_PLAN && !out.plans[out.activePlan]) out.activePlan = BASE_PLAN;
   if (!["dark", "light", "system"].includes(out.themePref)) out.themePref = "dark";
   return out;

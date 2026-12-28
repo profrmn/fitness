@@ -5,10 +5,11 @@ import Txt from "./Txt";
 import Check from "./Check";
 import { Field, GlowCard, IconButton } from "./ui";
 import { MetaPill, useDoneFade } from "./SectionCard";
+import { KneeSub } from "./Knee";
 
 const isHeader = (t) => /:$/.test(t) || /^\d+(-\d+)+$/.test(t);
 
-export default function WodCard({ sec, done, onToggle, getLog, setLog, onRegenerate }) {
+export default function WodCard({ sec, done, onToggle, getLog, setLog, onRegenerate, subFor }) {
   const { C } = useTheme();
   const opacity = useDoneFade(done);
   const colors = done ? [C.done, C.done] : C.hot;
@@ -51,9 +52,12 @@ export default function WodCard({ sec, done, onToggle, getLog, setLog, onRegener
               ) : (
                 <View key={i} style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
                   <View style={{ width: 4, alignSelf: "stretch", borderRadius: 2, backgroundColor: C.hotInk, opacity: 0.8 }} />
-                  <Txt v="strong" style={{ flex: 1, fontSize: 22, lineHeight: 29 }}>
-                    {t}
-                  </Txt>
+                  <View style={{ flex: 1 }}>
+                    <Txt v="strong" style={{ fontSize: 22, lineHeight: 29 }}>
+                      {t}
+                    </Txt>
+                    {subFor ? <KneeSub subs={subFor(t)} /> : null}
+                  </View>
                 </View>
               ),
             )}

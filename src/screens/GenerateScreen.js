@@ -17,6 +17,7 @@ import {
   applyPreset,
   generatePlan,
   generateWorkout,
+  goalInfo,
   newSeed,
   regenerateSection,
 } from "../generator";
@@ -25,6 +26,9 @@ import Icon from "../components/Icon";
 import SectionList from "../components/SectionList";
 import { ProgressBar } from "../components/Progress";
 import { MetaPill } from "../components/SectionCard";
+import { GoalPicker, GoalPills } from "../components/Goals";
+import { KneeToggle } from "../components/Knee";
+import { countKneeSwaps } from "../generator/knee";
 import { Card, Chip, GhostButton, GradientButton, ScreenHeader, Segmented, SectionTitle } from "../components/ui";
 import WorkoutDetail from "./WorkoutDetail";
 import MovementsScreen from "./MovementsScreen";
@@ -187,6 +191,10 @@ function Controls({ prefs, setPrefs, onOpenMovements }) {
       </Txt>
       <Segmented options={LEVELS} value={prefs.level} onChange={(v) => setPrefs({ level: v })} />
 
+      <View style={{ height: 1, backgroundColor: C.line, marginTop: 18, marginBottom: 16 }} />
+      <GoalPicker prefs={prefs} setPrefs={setPrefs} />
+      <View style={{ height: 1, backgroundColor: C.line, marginTop: 18 }} />
+
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 18 }}>
         <Txt v="label" muted>
           Equipment
@@ -278,6 +286,9 @@ function BuildView({ onSaved, onOpenMovements }) {
               {prefs.duration} min · {label(FOCI, prefs.focus)} · {label(INTENSITIES, prefs.intensity)}
             </Txt>
             <Txt v="small" muted numberOfLines={1}>
+              {goalInfo({ options: prefs }).goalLabel} · {goalInfo({ options: prefs }).targetsText}
+            </Txt>
+            <Txt v="small" muted numberOfLines={1}>
               {label(LEVELS, prefs.level)} · {equipmentSummary(prefs.equipment, prefs.smallSpace)}
             </Txt>
           </View>
@@ -303,6 +314,7 @@ function BuildView({ onSaved, onOpenMovements }) {
             <MetaPill text={draft.subtitle} icon="bolt" />
             <MetaPill text={equipmentSummary(draft.options.equipment, draft.options.smallSpace)} icon="dumbbell" />
           </View>
+          {draft.options.goal !== "fitness" || draft.options.targets.length ? <GoalPills options={draft.options} style={{ marginTop: 6 }} /> : null}
           <View style={{ flexDirection: "row", gap: 10, marginTop: 14, marginBottom: 14 }}>
             <GhostButton label="Shuffle all" icon="shuffle" onPress={() => generate()} style={{ flex: 1 }} />
             <GradientButton label="Save & start" icon="bookmark" small onPress={save} style={{ flex: 1 }} />
@@ -310,7 +322,13 @@ function BuildView({ onSaved, onOpenMovements }) {
           <Txt v="small" muted style={{ marginBottom: 12 }}>
             Tap the refresh icon on any block to reroll just that block. Warm-up and cooldown adapt to the new movements.
           </Txt>
-          <SectionList sections={draft.sections} onRegenerate={(id) => setDraft(regenerateSection(draft, id, newSeed(), movementLibrary(state)))} />
+          <KneeToggle
+            on={state.kneeSubs}
+            onChange={(v) => setState((s) => ({ ...s, kneeSubs: v }))}
+            count={state.kneeSubs ? countKneeSwaps(draft.sections, { equipment: draft.options.equipment, custom: state.customMovements }) : null}
+            style={{ marginBottom: 14 }}
+          />
+          <SectionList equipment={draft.options.equipment} sections={draft.sections} onRegenerate={(id) => setDraft(regenerateSection(draft, id, newSeed(), movementLibrary(state)))} />
           <GradientButton label="Save & start" icon="bookmark" onPress={save} style={{ marginTop: 4 }} />
         </View>
       ) : (
@@ -441,6 +459,7 @@ function PlansView({ onOpenTrain }) {
         id: p.id,
         name: p.name,
         sub: `${formatDate(p.createdAt)} · ${p.options.duration} min · ${label(INTENSITIES, p.options.intensity)} · ${equipmentSummary(p.options.equipment, p.options.smallSpace)}`,
+        options: p.options,
       })),
   );
 
@@ -454,11 +473,14 @@ function PlansView({ onOpenTrain }) {
       <Card>
         <Txt v="h2">Generate a multi-week plan</Txt>
         <Txt v="small" muted style={{ marginTop: 4 }}>
-          Uses your Build settings (focus, intensity, equipment, duration, level). Three sessions a week (lower, upper,{" "}
+          Pick a goal and where to focus, then generate. Also uses your Build settings (focus, intensity, equipment, duration, level). Three sessions a week (lower, upper,{" "}
           {prefs.focus === "gymnastics" ? "gymnastics" : "full body"}) plus optional cardio. Lifts stay the same through a block and get
           heavier each week, with a deload week built in. It sits beside the base plan; switch plans on the Train tab.
         </Txt>
-        <Txt v="label" muted style={{ marginTop: 16, marginBottom: 8 }}>
+        <View style={{ marginTop: 16 }}>
+          <GoalPicker prefs={prefs} setPrefs={setPrefs} />
+        </View>
+        <Txt v="label" muted style={{ marginTop: 18, marginBottom: 8 }}>
           Length
         </Txt>
         <Segmented
@@ -494,6 +516,7 @@ function PlansView({ onOpenTrain }) {
                   <Txt v="small" muted>
                     {r.sub}
                   </Txt>
+                  <GoalPills options={r.options} style={{ marginTop: 8 }} />
                 </View>
               </View>
               <View style={{ flexDirection: "row", gap: 8, marginTop: 12 }}>
