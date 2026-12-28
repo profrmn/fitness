@@ -306,6 +306,7 @@ const BUILT_INS = [
     roles: ["metcon", "accessory"],
     pace: 2,
     scale: "lower box",
+    cue: "Low-to-moderate box, whole foot planted, drive through the working leg, no hop.",
   }),
   M("kb-reverse-lunge", "KB Goblet Reverse Lunge", {
     patterns: ["lunge"],
@@ -318,7 +319,7 @@ const BUILT_INS = [
     weight: 0.6,
     load: { kg: [20, 12], kind: "kb" },
     scale: "bodyweight reverse lunges",
-    cue: "Alternate legs. Step back softly, push through the front heel.",
+    cue: "Alternate legs. Step back softly, front shin vertical, push through the front heel.",
   }),
   M("kb-tactical-lunge", "KB Tactical Lunge", {
     patterns: ["lunge", "core"],
@@ -1558,7 +1559,7 @@ const BUILT_INS = [
     perSide: true,
     max: 30,
     scale: "shorter step or hold a wall",
-    cue: "Step back, knee kisses the floor, drive through the front heel.",
+    cue: "Step back, front shin vertical, knee kisses the floor, drive through the front heel.",
   }),
   M("cossack-squat", "Cossack Squat", {
     patterns: ["lunge", "squat"],
@@ -1579,7 +1580,7 @@ const BUILT_INS = [
     unit: "sec",
     pace: 1,
     scale: "stand a little higher",
-    cue: "Back flat on the wall, thighs parallel, breathe.",
+    cue: "Back flat on the wall, thighs parallel or a touch higher, breathe, isometric quads.",
   }),
   M("sl-glute-bridge", "Single-leg Glute Bridge", {
     patterns: ["hinge"],
@@ -1790,27 +1791,17 @@ const BUILT_INS = [
 ];
 
 // Built-ins that load the knees, grouped by the family that decides the knee-friendly
-// swap (see knee.js). Everything not listed here is knee-friendly.
+// swap (see knee.js). Everything not listed here is knee-friendly — including controlled
+// box step-ups, reverse lunges and wall sits, which are preferred as swaps themselves.
 export const KNEE_FAMILIES = {
   squat: ["bb-back-squat", "bb-overhead-squat"],
   frontsquat: ["bb-front-squat"],
   goblet: ["db-goblet-squat", "db-front-squat", "kb-goblet-squat", "kb-double-front-squat", "kb-single-rack-squat"],
   airsquat: ["air-squat", "tempo-squat"],
-  wallsit: ["wall-sit"],
   cossack: ["kb-cossack-squat", "cossack-squat"],
   pistol: ["pistol"],
-  lunge: [
-    "walking-lunge",
-    "db-walking-lunge",
-    "kb-rack-lunge",
-    "bb-rack-lunge",
-    "kb-reverse-lunge",
-    "kb-tactical-lunge",
-    "kb-overhead-lunge",
-    "reverse-lunge",
-  ],
+  lunge: ["walking-lunge", "db-walking-lunge", "kb-rack-lunge", "bb-rack-lunge", "kb-tactical-lunge", "kb-overhead-lunge"],
   split: ["db-split-squat", "kb-split-squat", "bulgarian-split-squat"],
-  stepup: ["box-step-up"],
   thruster: ["bb-thruster", "db-thruster", "kb-thruster"],
   jump: ["jump-squat", "jumping-lunge", "broad-jump", "box-jump", "kb-goblet-jump-squat"],
   hop: ["tuck-jump", "skater", "kb-lateral-hop-over"],

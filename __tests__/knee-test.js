@@ -4,6 +4,7 @@ import {
   KNEE_FAMILIES,
   KNEE_FAMILIES_ALL,
   KNEE_FAMILY_INFO,
+  KNEE_OK_IDS,
   MOVEMENTS,
   MOVEMENT_BY_ID,
   PRESETS,
@@ -24,6 +25,7 @@ const SEEDS = Array.from({ length: 40 }, (_, i) => 50 + i * 1291);
 const GEAR_SETS = [[], ...ALL_EQUIPMENT.map((e) => [e]), ["barbell", "dumbbell"], ["kettlebell", "rower"], ALL_EQUIPMENT];
 const tagged = MOVEMENTS.filter((m) => m.knee);
 const untagged = MOVEMENTS.filter((m) => !m.knee);
+const KNEE_OK = new Set(KNEE_OK_IDS);
 const gearName = (g) => (g.length ? g.join("+") : "bodyweight");
 
 const subName = (text, equipment) => {
@@ -31,7 +33,12 @@ const subName = (text, equipment) => {
   return subs.length ? subs[0].sub.name : null;
 };
 
-// A swap must never be another squat, lunge or jump.
+const subOf = (text, equipment) => {
+  const subs = kneeSubsForText(text, { equipment });
+  return subs.length ? subs[0].sub : null;
+};
+
+// A swap must never be another knee-stressing movement.
 function expectKneeFriendlySub(sub, equipment) {
   const have = new Set(equipment || ALL_EQUIPMENT);
   sub.equipment.forEach((e) => expect(have.has(e)).toBe(true));
@@ -39,14 +46,16 @@ function expectKneeFriendlySub(sub, equipment) {
   const m = MOVEMENT_BY_ID[sub.id];
   if (m) {
     expect(m.knee).toBeNull();
-    expect(["squat", "lunge", "plyo"]).not.toContain(m.patterns[0]);
   }
 }
 
 describe("knee tags in the movement database", () => {
-  test("every squat, lunge or jump movement is tagged with a known family", () => {
+  test("every knee-stressing squat, lunge or jump is tagged with a known family", () => {
     // Hip hinges that only borrow a secondary lunge pattern (Single-leg RDL) are knee-friendly.
-    const stresses = (m) => m.patterns.some((p, i) => ["squat", "lunge", "plyo"].includes(p) && (i === 0 || m.patterns[0] !== "hinge"));
+    // Controlled step-ups, reverse lunges and wall sits are intentionally untagged.
+    const stresses = (m) =>
+      !KNEE_OK.has(m.id) &&
+      m.patterns.some((p, i) => ["squat", "lunge", "plyo"].includes(p) && (i === 0 || m.patterns[0] !== "hinge"));
     MOVEMENTS.filter(stresses).forEach((m) => {
       expect(m.knee).toBeTruthy();
       expect(KNEE_FAMILIES_ALL).toContain(m.knee);
@@ -69,9 +78,7 @@ describe("knee tags in the movement database", () => {
       "db-split-squat",
       "walking-lunge",
       "cossack-squat",
-      "wall-sit",
       "bb-thruster",
-      "box-step-up",
       "box-jump",
       "jump-squat",
       "tuck-jump",
@@ -81,6 +88,14 @@ describe("knee tags in the movement database", () => {
       "shuttle",
       "skater",
     ].forEach((id) => expect(MOVEMENT_BY_ID[id].knee).toBeTruthy());
+  });
+
+  test("controlled step-ups, reverse lunges and wall sits stay knee-friendly", () => {
+    KNEE_OK_IDS.forEach((id) => {
+      expect(MOVEMENT_BY_ID[id]).toBeDefined();
+      expect(MOVEMENT_BY_ID[id].knee).toBeNull();
+      expect(findKneeMoves(MOVEMENT_BY_ID[id].name)).toEqual([]);
+    });
   });
 
   test("knee-friendly staples are not tagged", () => {
@@ -105,6 +120,10 @@ describe("knee tags in the movement database", () => {
       "mountain-climber",
       "bb-push-press",
       "db-push-press",
+      "wall-sit",
+      "box-step-up",
+      "reverse-lunge",
+      "kb-reverse-lunge",
     ].forEach((id) => expect(MOVEMENT_BY_ID[id].knee).toBeNull());
   });
 
@@ -130,7 +149,8 @@ describe("every knee-stressing movement resolves to a valid swap", () => {
 
   test("unknown equipment assumes a full gym", () => {
     tagged.forEach((m) => expectKneeFriendlySub(kneeSubstitute(m.knee, null), ALL_EQUIPMENT));
-    expect(kneeSubstitute("squat", null).name).toBe("Romanian Deadlift");
+    expect(kneeSubstitute("squat", null).name).toBe("High Box Squat");
+    expect(kneeSubstitute("squat", null).note).toBe("vertical shins");
   });
 
   test("every family and every listed swap is real, bodyweight-backed and knee-friendly", () => {
@@ -147,38 +167,66 @@ describe("every knee-stressing movement resolves to a valid swap", () => {
     expect(kneeSubstitute("nope")).toBeNull();
   });
 
-  test("leg work swaps to glute and hamstring (hip-dominant) moves", () => {
-    const legFamilies = ["squat", "frontsquat", "goblet", "airsquat", "wallsit", "cossack", "pistol", "lunge", "split", "stepup"];
-    legFamilies.forEach((family) =>
+  test("squat and lunge families prefer quad-focused swaps, not pure hip hinges", () => {
+    const quadFamilies = ["squat", "frontsquat", "goblet", "airsquat", "lunge", "split"];
+    const hingeIds = new Set(["bb-rdl", "db-rdl", "kb-rdl", "kb-swing", "kb-sl-rdl", "db-hip-thrust", "hip-thrust", "glute-bridge", "sl-glute-bridge", "sl-hip-thrust", "good-morning"]);
+    quadFamilies.forEach((family) =>
       GEAR_SETS.forEach((gear) => {
-        const m = MOVEMENT_BY_ID[kneeSubstitute(family, gear).id];
-        expect(m.patterns[0]).toBe("hinge");
+        const sub = kneeSubstitute(family, gear);
+        expect(hingeIds.has(sub.id)).toBe(false);
       }),
     );
+  });
+
+  test("posterior / lateral leg families still use hip-dominant swaps", () => {
+    ["cossack", "pistol"].forEach((family) => {
+      const sub = kneeSubstitute(family, []);
+      const m = MOVEMENT_BY_ID[sub.id];
+      expect(m.patterns[0]).toBe("hinge");
+    });
+    expect(kneeSubstitute("pistol", ["box"]).id).toBe("box-step-up");
   });
 });
 
 describe("equipment is respected", () => {
   test("bodyweight-only never suggests a barbell, dumbbell or kettlebell move", () => {
     tagged.forEach((m) => expect(kneeSubstitute(m.knee, []).equipment).toEqual([]));
-    expect(subName("Back Squat", [])).toBe("Hip Thrust");
-    expect(subName("10 lunges", [])).toBe("Single-leg Glute Bridge");
+    expect(subName("Back Squat", [])).toBe("Spanish Squat");
+    expect(subName("10 lunges", [])).toBe("Reverse Lunge");
     expect(subName("20 box jumps", [])).toBe("Shadow Boxing");
     expect(subName("400 m run", [])).toBe("Shadow Boxing");
     expect(subName("12 thrusters", [])).toBe("Pike Push-up");
-    expect(subName("Back Squat", [])).not.toMatch(/Romanian|Barbell|KB|DB/);
+    expect(subName("Back Squat", [])).not.toMatch(/Romanian|Barbell|KB|DB|High Box/);
   });
 
-  test("barbell, dumbbell and kettlebell pick the matching hip-dominant move", () => {
-    expect(subName("Back Squat", ["barbell"])).toBe("Romanian Deadlift");
-    expect(subName("Back Squat", ["dumbbell"])).toBe("DB Hip Thrust");
-    expect(subName("Back Squat", ["kettlebell"])).toBe("KB Romanian Deadlift");
-    expect(subName("Front Squat", ["barbell"])).toBe("Good Morning");
-    expect(subName("12 goblet squats", ["kettlebell"])).toBe("KB Swing");
-    expect(subName("12 goblet squats", ["dumbbell"])).toBe("DB Romanian Deadlift");
-    expect(subName("10/side split squats", ["kettlebell"])).toBe("KB Single-leg RDL");
-    expect(subName("10 box step-ups", ["dumbbell"])).toBe("DB Hip Thrust");
+  test("Full Gym / barbell / dumbbell / kettlebell pick quad-matched swaps", () => {
+    expect(subName("Back Squat", ALL_EQUIPMENT)).toBe("High Box Squat");
+    expect(subOf("Back Squat", ALL_EQUIPMENT).note).toBe("vertical shins");
+    expect(subName("Back Squat", ["barbell", "box"])).toBe("High Box Squat");
+    expect(subName("Back Squat", ["dumbbell", "box"])).toBe("DB High Box Squat");
+    expect(subName("Back Squat", ["kettlebell", "box"])).toBe("KB High Box Squat");
+    expect(subName("Back Squat", ["run"])).toBe("Reverse Sled Drag");
+    expect(subName("Front Squat", ["barbell", "box"])).toBe("High Box Squat");
+    expect(subName("12 goblet squats", ["kettlebell", "box"])).toBe("KB High Box Squat");
+    expect(subName("12 goblet squats", ["dumbbell", "box"])).toBe("DB High Box Squat");
+    expect(subName("12 goblet squats", ["kettlebell"])).toBe("Spanish Squat");
+    expect(subName("10/side split squats", ["dumbbell", "box"])).toBe("DB Box Step-up");
+    expect(subName("10/side split squats", ["kettlebell", "box"])).toBe("KB Box Step-up");
+    expect(subName("10/side split squats", ["kettlebell"])).toBe("Short-Range Split Squat");
+    expect(subName("10 lunges", ["dumbbell", "box"])).toBe("DB Box Step-up");
+    expect(subName("10 lunges", ["kettlebell"])).toBe("KB Goblet Reverse Lunge");
     expect(subName("10 Cossack squats", [])).toBe("Hamstring Walkout");
+  });
+
+  test("controlled box step-ups are not swapped away", () => {
+    expect(kneeSubsForText("10 box step-ups", { equipment: ["dumbbell", "box"] })).toEqual([]);
+    expect(kneeSubsForText("12 Box Step-ups", { equipment: ALL_EQUIPMENT })).toEqual([]);
+    expect(findKneeMoves("10 box step-ups")).toEqual([]);
+  });
+
+  test("plyo step-ups still count as jumps", () => {
+    expect(findKneeMoves("10 plyo step-ups")[0].family).toBe("jump");
+    expect(subName("10 jumping step-ups", ["rower"])).toBe("Row");
   });
 
   test("thrusters and wall balls swap to a press that spares the knees", () => {
@@ -198,6 +246,43 @@ describe("equipment is respected", () => {
     expect(subName("30 tuck jumps", ["bike"])).toBe("Bike");
     expect(subName("8 burpees", ALL_EQUIPMENT)).toBe("Step-back Burpee (no jump)");
     expect(subName("20 double-unders", [])).toBe("Shadow Boxing");
+  });
+});
+
+describe("presets pick the right squat and lunge swaps", () => {
+  const byId = Object.fromEntries(PRESETS.map((p) => [p.id, p.options.equipment]));
+
+  test("Full Gym prefers high box squats and weighted step-ups", () => {
+    const gear = byId.gym;
+    expect(subName("Back Squat", gear)).toBe("High Box Squat");
+    expect(subName("Front Squat", gear)).toBe("High Box Squat");
+    expect(subName("10 goblet squats", gear)).toBe("KB High Box Squat");
+    expect(subName("10 lunges", gear)).toBe("DB Box Step-up");
+    expect(subName("10/side DB Bulgarian split squats", gear)).toBe("DB Box Step-up");
+    expect(subOf("Back Squat", gear).note).toMatch(/vertical shins/);
+    expect(subOf("10 lunges", gear).note).toMatch(/controlled low box/);
+  });
+
+  test("Home + KB uses KB reverse lunges and Spanish / wall-sit squat options", () => {
+    const gear = byId["home-kb"];
+    expect(subName("Back Squat", gear)).toBe("Spanish Squat");
+    expect(subName("12 goblet squats", gear)).toBe("Spanish Squat");
+    expect(subName("10 lunges", gear)).toBe("KB Goblet Reverse Lunge");
+    expect(subName("10/side split squats", gear)).toBe("Short-Range Split Squat");
+    expect(subName("5 air squats", gear)).toBe("High Box Squat");
+  });
+
+  test("Home and Travel stay bodyweight and quad-focused", () => {
+    [byId.home, byId.travel].forEach((gear) => {
+      expect(subName("Back Squat", gear)).toBe("Spanish Squat");
+      expect(subName("Front Squat", gear)).toBe("Spanish Squat");
+      expect(subName("10 goblet squats", gear)).toBe("Spanish Squat");
+      expect(subName("10 lunges", gear)).toBe("Reverse Lunge");
+      expect(subName("10/side Bulgarian split squats", gear)).toBe("Short-Range Split Squat");
+      expect(subName("5 squat-to-stands", gear)).toBe("High Box Squat");
+      expect(kneeSubstitute("squat", gear).equipment).toEqual([]);
+      expect(kneeSubstitute("lunge", gear).equipment).toEqual([]);
+    });
   });
 });
 
@@ -234,20 +319,29 @@ describe("text matching", () => {
       "Hanging Knee Raise",
       "Deadlift",
       "Build to your first working set in 3–4 jumps",
+      "10 box step-ups",
+      "8 reverse lunges/side",
+      "40 s wall sit",
+      "High Box Squat",
+      "Spanish Squat",
+      "DB Box Step-up",
+      "Short-Range Split Squat",
+      "Assisted Reverse Lunge",
+      "Reverse Sled Drag",
     ].forEach((t) => expect(kneeSubsForText(t)).toEqual([]));
   });
 
   test("a line with several knee-stressing moves gets one swap per family", () => {
     const subs = kneeSubsForText("3 rounds: 8 reverse lunges/side · 10 lateral lunges · 6 world's greatest stretch/side");
     expect(subs.map((s) => s.family)).toEqual(["wgs", "lunge"]);
-    expect(subs.find((s) => s.family === "lunge").sub.name).toBe("KB Single-leg RDL");
+    expect(subs.find((s) => s.family === "lunge").sub.name).toBe("DB Box Step-up");
     expect(kneeSubsForText("alternate 30 s jumping jacks and 30 s high knees in place, easy")).toHaveLength(1);
   });
 
   test("specific names win over generic ones", () => {
     expect(findKneeMoves("KB Goblet Jump Squat")[0].family).toBe("jump");
     expect(findKneeMoves("Burpee Box Jump-over")[0].family).toBe("burpee");
-    expect(findKneeMoves("KB Goblet Reverse Lunge")[0].family).toBe("lunge");
+    expect(findKneeMoves("KB Goblet Reverse Lunge")).toEqual([]);
     expect(findKneeMoves("DB Front Squat")[0].family).toBe("goblet");
     expect(findKneeMoves("Front Squat")[0].family).toBe("frontsquat");
     expect(findKneeMoves("Overhead Squat")[0].family).toBe("squat");
@@ -255,9 +349,9 @@ describe("text matching", () => {
     expect(findKneeMoves("Deep squat hold, 60 s")[0].family).toBe("deepsquat");
   });
 
-  test("wall balls, wall sits and wall walks are told apart", () => {
+  test("wall balls and wall walks are told apart; wall sits stay friendly", () => {
     expect(findKneeMoves("20 wall balls")[0].family).toBe("wallball");
-    expect(findKneeMoves("40 s wall sit")[0].family).toBe("wallsit");
+    expect(findKneeMoves("40 s wall sit")).toEqual([]);
     expect(findKneeMoves("3 wall walks")).toEqual([]);
   });
 
@@ -281,8 +375,9 @@ describe("the built-in 8-week plan", () => {
   );
 
   test("every knee-stressing line resolves to a valid swap", () => {
-    const KEYWORDS = /squat|lunge|step-?up|thruster|wall ?ball|jump|burpee|\brun\b|\bjog\b|hop|skater|pistol|couch stretch/i;
-    const risky = lines.filter((l) => KEYWORDS.test(l) && !/^Build to your first working set/.test(l));
+    const KEYWORDS = /squat|lunge|thruster|wall ?ball|jump|burpee|\brun\b|\bjog\b|hop|skater|pistol|couch stretch/i;
+    const friendly = /reverse lunge|wall sit|step-?up|high box|spanish squat/i;
+    const risky = lines.filter((l) => KEYWORDS.test(l) && !friendly.test(l) && !/^Build to your first working set/.test(l));
     expect(risky.length).toBeGreaterThan(15);
     risky.forEach((l) => {
       const subs = kneeSubsForText(l);
@@ -315,9 +410,9 @@ describe("the built-in 8-week plan", () => {
   });
 
   test("concrete swaps in the plan", () => {
-    expect(subName("Back Squat", null)).toBe("Romanian Deadlift");
-    expect(subName("10 goblet squats (24/16 kg)", null)).toBe("KB Swing");
-    expect(subName("10/side DB Bulgarian split squats", null)).toBe("KB Single-leg RDL");
+    expect(subName("Back Squat", null)).toBe("High Box Squat");
+    expect(subName("10 goblet squats (24/16 kg)", null)).toBe("KB High Box Squat");
+    expect(subName("10/side DB Bulgarian split squats", null)).toBe("DB Box Step-up");
     expect(subName("8 burpees", null)).toBe("Step-back Burpee (no jump)");
     expect(subName("Couch stretch 45 s/side", null)).toBe("Edge-of-bed Hip Flexor Stretch");
   });

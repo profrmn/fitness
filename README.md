@@ -43,8 +43,9 @@ list. See [Goals and target areas](#goals-and-target-areas).
 
 **Training with a partner who has sore knees?** Every workout view (Train, the Generate
 preview and Library workouts) has a **Partner: Knee-friendly subs** switch, off by default
-and remembered. Turn it on and each squat, lunge, step-up, thruster, wall ball, jump, burpee
-or run line gets a badge with a muscle-matched swap that spares the knee. See
+and remembered. Turn it on and each squat, lunge, thruster, wall ball, jump, burpee or run
+line gets a badge with a muscle-matched swap that spares the knee (quad-friendly for squats
+and lunges; controlled step-ups and reverse lunges stay as-is). See
 [Knee-friendly partner subs](#knee-friendly-partner-subs).
 
 | Swaps on (dark) | Swaps on (light) |
@@ -186,22 +187,26 @@ strength, a heavy set of 8 for the muscle goals).
 Code: `src/generator/knee.js`, `src/components/Knee.js`. The toggle is stored as
 `kneeSubs` (off by default) and shared by Train, Generate and Library.
 
-- Knee-stressing built-ins carry a `knee` family in the movement database (squats,
-  front squats, goblet and front-rack squats, split squats, lunges, step-ups, Cossack and
-  pistol squats, wall sits, thrusters, jumps and hops, running, jump rope, jacks and high
-  knees, burpees). Everything else is knee-friendly and never shows a badge.
+- Knee-stressing built-ins carry a `knee` family in the movement database (back/front/
+  goblet/rack squats, split squats, forward and walking lunges, Cossack and pistol
+  squats, thrusters, jumps and hops, running, jump rope, jacks and high knees, burpees).
+  Controlled box step-ups, reverse lunges and wall sits are already knee-friendly and
+  never show a badge — they are preferred *as* swaps. Everything else unlisted is
+  knee-friendly too.
 - The swaps are matched by name in the text of a workout, so they work the same for
   generated workouts, saved ones, the static `plan.json`, warm-up drills, a few cooldown
   stretches (deep squat hold, couch stretch) and your own custom squat, lunge or jump
   movements.
-- Every family has an ordered list of swaps that train the same muscles (hip-dominant
-  glute and hamstring work: Romanian deadlift, hip thrust, single-leg glute bridge,
-  KB swing, good morning, hamstring walkout) or give the same stimulus without the
-  impact (push press instead of thrusters; row, bike, KB swing, shadow boxing or a
-  step-back burpee instead of jumps, running and burpees). The first one that fits the
-  workout's equipment wins, and the last in every list is bodyweight, so bodyweight and
-  Travel / Hotel workouts never get a barbell swap. The base plan has no equipment list,
-  so it assumes a full gym.
+- Squats and lunges swap to knee-friendly **quad** work that matches the gear: high box
+  squats (vertical shins), Spanish squats, wall sits, reverse sled drag / backward
+  incline walk, weighted or bodyweight box step-ups (controlled low box), reverse or
+  assisted reverse lunges, and short-range heel-flat split squats. Cossacks and pistols
+  still use hip-dominant options where that fits better. Plyos, thrusters, wall balls,
+  runs and burpees keep low-impact conditioning (push press, row/bike/KB swing, shadow
+  boxing, step-back burpee). Badges can show a short cue (`vertical shins`, `controlled
+  low box`). The first swap that fits the workout's equipment wins, and every list ends
+  in a bodyweight option so Travel / Hotel never gets a barbell swap. The base plan has
+  no equipment list, so it assumes a full gym.
 
 ## Tests
 
@@ -222,8 +227,10 @@ time splits and MetCon profiles, that each target area raises its share of the p
 that equipment and Travel / Hotel limits still hold with every goal and target mix, and
 that old state migrates with defaults. `knee-test.js` checks that every knee-stressing
 movement in the database and in `plan.json` resolves to a valid, equipment-aware swap
-that is never another squat, lunge or jump, that knee-friendly movements return nothing,
-and that the toggle persists.
+that is not itself knee-stressing, that squat and lunge families prefer quad-focused
+options across Full Gym / Home + KB / Home / Travel presets, that controlled step-ups and
+reverse lunges stay unbadged, that knee-friendly movements return nothing, and that the
+toggle persists.
 
 ## Custom movements
 
