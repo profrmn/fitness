@@ -4,6 +4,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { FONTS, useTheme } from "../theme";
 import Txt from "./Txt";
 import Icon from "./Icon";
+import { KneeSub } from "./Knee";
 import { tap } from "../utils/haptics";
 
 export function Card({ style, children, ...rest }) {
@@ -245,14 +246,17 @@ export function Field({ label, value, onChangeText, keyboardType, multiline, pla
   );
 }
 
-export function Bullets({ items }) {
+export function Bullets({ items, subFor }) {
   const { C } = useTheme();
   return (
     <View style={{ marginTop: 6, gap: 6 }}>
       {items.map((t, i) => (
         <View key={i} style={{ flexDirection: "row", gap: 10 }}>
           <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: C.faint, marginTop: 9 }} />
-          <Txt style={{ flex: 1 }}>{t}</Txt>
+          <View style={{ flex: 1 }}>
+            <Txt>{t}</Txt>
+            {subFor ? <KneeSub subs={subFor(t)} /> : null}
+          </View>
         </View>
       ))}
     </View>

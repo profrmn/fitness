@@ -30,6 +30,27 @@ More: [name validation](docs/screenshots/17-movement-form-validation.png) ·
 generated right away; change duration, focus or intensity afterwards. See
 [the Travel / Hotel preset](docs/screenshots/27-travel-preset.png).
 
+**Goals and target areas.** Before you generate a multi-week plan (Generate → Plans, and
+also under Build for single sessions) pick a **Primary goal**: Build Muscle, Lose Fat, Get
+Lean, Strength & Power or Overall Fitness. Then optionally pick up to three **Target focus
+areas** (Legs & Glutes, Arms & Shoulders, Chest & Back, Core, Cardio / Engine) or leave it on
+Balanced / Full Body. The goal and areas show on the plan header in Train and in the plan
+list. See [Goals and target areas](#goals-and-target-areas).
+
+| Goal and target selectors | Plan header | Generate preview |
+| --- | --- | --- |
+| ![Goal and target selectors](docs/screenshots/28-goal-and-target-selectors.png) | ![Plan goal header](docs/screenshots/29-plan-goal-header.png) | ![Generate preview with goal and toggle](docs/screenshots/32-generate-preview-goal-and-toggle.png) |
+
+**Training with a partner who has sore knees?** Every workout view (Train, the Generate
+preview and Library workouts) has a **Partner: Knee-friendly subs** switch, off by default
+and remembered. Turn it on and each squat, lunge, step-up, thruster, wall ball, jump, burpee
+or run line gets a badge with a muscle-matched swap that spares the knee. See
+[Knee-friendly partner subs](#knee-friendly-partner-subs).
+
+| Swaps on (dark) | Swaps on (light) |
+| --- | --- |
+| ![Knee-friendly subs, dark](docs/screenshots/30-knee-friendly-subs-on.png) | ![Knee-friendly subs, light](docs/screenshots/31-knee-friendly-subs-metcon-light.png) |
+
 ## Live web preview
 
 **<https://profrmn.github.io/fitness/>**: the app in your browser, with data saved in that browser only.
@@ -82,8 +103,8 @@ keeps them in line after an SDK upgrade).
     in your library.
   - *Library*: saved workouts with tick-boxes, result and loads logging, "do it again"
     (a fresh copy for a new log) and delete.
-  - *Plans*: generate a 4-, 6- or 8-week plan from the same settings. It sits beside
-    the base plan; switch between plans on the Train tab.
+  - *Plans*: generate a 4-, 6- or 8-week plan from the same settings plus a goal and
+    target areas. It sits beside the base plan; switch between plans on the Train tab.
   - *Movements* (button at the top of Generate, or **Manage** under the Build
     settings): teach the generator your own movements and hide built-ins you don't want.
     See [Custom movements](#custom-movements).
@@ -96,7 +117,7 @@ keeps them in line after an SDK upgrade).
 
 All code is in `src/generator/`, pure JavaScript with no network access.
 
-1. **Movement database** (`movements.js`): about 135 movements (58 with a
+1. **Movement database** (`movements.js`): about 160 movements (58 with a
    kettlebell, covering every pattern), each tagged with movement
    patterns (squat, hinge, single leg, vertical/horizontal press and pull, Olympic,
    core, carry, jump, cardio), modality (weightlifting, gymnastics, cardio), required
@@ -134,6 +155,56 @@ gymnastics) plus optional cardio. Weeks are laid out as build, deload and push b
 through a block and adds about 5% a week. Deload weeks drop to easy intensity and less
 time; the test week builds to a heavy single.
 
+## Goals and target areas
+
+Code: `src/generator/goals.js`, used by `generator.js` and `plan.js`. Both options live in
+the generator settings (`goal`, `targets`), so they also reach single sessions, rerolls and
+saved workouts. Old saved settings, plans and workouts have neither field and read as
+**Overall Fitness / Balanced**; nothing is rewritten.
+
+| Goal | Strength block | Accessories | MetCon |
+| --- | --- | --- | --- |
+| **Build Muscle** | 3–4 × 8–12 (about 65–75% 1RM), slow lowering, rest 90 s; 60% of the working time | 4 rounds, a second accessory | shorter finisher, For Time and EMOM favoured |
+| **Lose Fat** | 3 × 10–15, rest 60 s; only 30% of the time | 3 rounds, brisk | longest MetCons, an extra movement per round, more intervals and chippers, more cardio and full-body patterns, 7% denser |
+| **Get Lean** | 3–4 × 6–10, rest 75 s | 3 rounds with two core moves | crisp, balanced formats, core and bodyweight weighted up |
+| **Strength & Power** | 5×5 → 5×3 → doubles at 72–92% 1RM, rest 3 min, heavier from the first push week | 3 rounds of heavy 6–8s | short, fewer movements, EMOM and For Time, weightlifting weighted up |
+| **Overall Fitness** | the original scheme | the original scheme | the original scheme |
+
+Target areas (`Legs & Glutes`, `Arms & Shoulders`, `Chest & Back`, `Core`, `Cardio / Engine`)
+add weight to movements that train them. Each movement's areas come from its patterns, or
+from an explicit `areas` tag (the new arm accessories). A target raises the chance of a
+matching main lift on full-body days, accessory selection (and adds a second accessory,
+or a second core move for Core), and MetCon movement choice. A Cardio target moves
+minutes from the strength block to the MetCon. Targets only change weights, so the usual
+rules still apply: equipment, skill level, small-space mode and no repeated primary
+pattern in a MetCon. Plan blocks are described in the words of the chosen goal; deload
+weeks stay light for every goal and the test week matches the goal (heavy single for
+strength, a heavy set of 8 for the muscle goals).
+
+## Knee-friendly partner subs
+
+Code: `src/generator/knee.js`, `src/components/Knee.js`. The toggle is stored as
+`kneeSubs` (off by default) and shared by Train, Generate and Library.
+
+- Knee-stressing built-ins carry a `knee` family in the movement database (squats,
+  front squats, goblet and front-rack squats, split squats, lunges, step-ups, Cossack and
+  pistol squats, wall sits, thrusters, jumps and hops, running, jump rope, jacks and high
+  knees, burpees). Everything else is knee-friendly and never shows a badge.
+- The swaps are matched by name in the text of a workout, so they work the same for
+  generated workouts, saved ones, the static `plan.json`, warm-up drills, a few cooldown
+  stretches (deep squat hold, couch stretch) and your own custom squat, lunge or jump
+  movements.
+- Every family has an ordered list of swaps that train the same muscles (hip-dominant
+  glute and hamstring work: Romanian deadlift, hip thrust, single-leg glute bridge,
+  KB swing, good morning, hamstring walkout) or give the same stimulus without the
+  impact (push press instead of thrusters; row, bike, KB swing, shadow boxing or a
+  step-back burpee instead of jumps, running and burpees). The first one that fits the
+  workout's equipment wins, and the last in every list is bodyweight, so bodyweight and
+  Travel / Hotel workouts never get a barbell swap. The base plan has no equipment list,
+  so it assumes a full gym.
+
+## Tests
+
 Tests in `__tests__/` use fixed seeds and cover equipment filtering (bodyweight only,
 single implements, combinations), skill filtering, duration scaling (budgets, caps,
 accessory work on long days), intensity scaling (same movements, heavier loads, more
@@ -146,7 +217,13 @@ plan, even when a plan tries to lock that lift), deleting a custom movement remo
 from the pool and from new workouts and rerolls, plus validation and persistence.
 `kettlebell-test.js` checks the tags and real bell sizes of the built-in kettlebell
 movements, their coverage of every pattern, their use by the generator, and the
-Movements filters.
+Movements filters. `goals-test.js` checks that each goal gives different rep schemes,
+time splits and MetCon profiles, that each target area raises its share of the plan,
+that equipment and Travel / Hotel limits still hold with every goal and target mix, and
+that old state migrates with defaults. `knee-test.js` checks that every knee-stressing
+movement in the database and in `plan.json` resolves to a valid, equipment-aware swap
+that is never another squat, lunge or jump, that knee-friendly movements return nothing,
+and that the toggle persists.
 
 ## Custom movements
 
@@ -165,7 +242,7 @@ Open **Generate → Movements**.
   built-in or custom movement; the check ignores case, spaces, punctuation and plurals
   ("push ups" matches *Push-up*). At least one pattern and one use are required; loads
   must be 0–400 kg.
-- **Built-in**: search the 134 built-in movements, filter by equipment (Kettlebell,
+- **Built-in**: search the 161 built-in movements, filter by equipment (Kettlebell,
   Bodyweight, Barbell and so on) and by pattern, and switch any of them to *Hidden*. The
   filters combine with each other and with search, so Kettlebell + Core lists every
   kettlebell core movement. **Hidden only** lists what you've hidden; **Show all** restores them.
@@ -197,7 +274,7 @@ object; malformed records are dropped on load instead of breaking the generator.
 App.js                      fonts, providers, tab shell
 src/screens/                Train, Generate (Build / Library / Plans), WorkoutDetail, Movements + MovementForm, Check-in, Rules
 src/components/             Check (animated), WodCard, SectionCard, TabBar, progress ring/bar, chips, buttons, icons
-src/generator/              movement database, custom movements, workout generator, plan generator, seeded RNG
+src/generator/              movement database, custom movements, goals and target areas, knee-friendly swaps, workout generator, plan generator, seeded RNG
 src/state/                  store provider (AsyncStorage), migration, custom-movement state helpers
 src/theme/                  dark/light palettes and fonts (Barlow Condensed + Inter)
 src/data/plan.json          the base 8-week plan (8 weeks × 4 sessions)

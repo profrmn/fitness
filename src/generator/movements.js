@@ -15,6 +15,8 @@
 //              fits next to a hotel bed. Small-space mode leaves the "large" ones out.
 //   perSide    reps are per side
 //   weight     relative pick frequency (default 1)
+//   areas      optional body areas it trains (see goals.js); derived from the patterns otherwise
+//   knee       knee-stress family when it bothers sore knees (see knee.js); null when it is knee-friendly
 
 export const EQUIPMENT = [
   { id: "barbell", label: "Barbell" },
@@ -64,12 +66,14 @@ export const defineMovement = (id, name, o) => ({
   weight: o.weight || 1,
   scale: o.scale || "",
   cue: o.cue || "",
+  areas: o.areas || null,
+  knee: o.knee || null,
   ...(o.custom ? { custom: true } : null),
 });
 
 const M = defineMovement;
 
-export const MOVEMENTS = [
+const BUILT_INS = [
   // ---------- squat ----------
   M("bb-back-squat", "Back Squat", {
     patterns: ["squat"],
@@ -1652,6 +1656,125 @@ export const MOVEMENTS = [
     scale: "slower, lighter punches",
     cue: "Jab, cross, hook, slip. Stay on the balls of the feet.",
   }),
+  M("glute-bridge", "Glute Bridge", {
+    patterns: ["hinge"],
+    modality: "G",
+    skill: 1,
+    roles: ["strength", "accessory"],
+    pace: 2,
+    max: 30,
+    scale: "shorter range, feet closer",
+    cue: "Heels under knees, ribs down, squeeze the glutes for 1 s at the top.",
+  }),
+  M("glute-bridge-march", "Glute Bridge March", {
+    patterns: ["hinge"],
+    modality: "G",
+    skill: 1,
+    roles: ["accessory"],
+    pace: 2.5,
+    max: 40,
+    scale: "plain glute bridge",
+    cue: "Hold the bridge, hips level, lift one foot at a time.",
+  }),
+  M("hip-thrust", "Hip Thrust", {
+    patterns: ["hinge"],
+    modality: "G",
+    skill: 1,
+    roles: ["strength", "accessory"],
+    pace: 2.5,
+    max: 30,
+    scale: "glute bridge from the floor",
+    cue: "Shoulder blades on a couch or bed edge, drive the hips to a flat line, pause at the top.",
+  }),
+  M("db-hip-thrust", "DB Hip Thrust", {
+    patterns: ["hinge"],
+    modality: "W",
+    equipment: ["dumbbell"],
+    skill: 1,
+    roles: ["strength", "accessory"],
+    pace: 3,
+    load: { kg: [30, 20], kind: "db" },
+    scale: "bodyweight hip thrust",
+    cue: "DB on the hip crease, shoulder blades on a bench or couch, chin tucked, squeeze at the top.",
+  }),
+  M("good-morning", "Good Morning", {
+    patterns: ["hinge"],
+    modality: "W",
+    equipment: ["barbell"],
+    skill: 2,
+    roles: ["accessory"],
+    pace: 3,
+    max: 15,
+    scale: "empty bar or hands on hips",
+    cue: "Bar on the back, soft knees, push the hips back until the hamstrings load, stand tall.",
+  }),
+  M("hamstring-walkout", "Hamstring Walkout", {
+    patterns: ["hinge"],
+    modality: "G",
+    skill: 2,
+    roles: ["accessory"],
+    pace: 4,
+    max: 15,
+    scale: "glute bridge",
+    cue: "Bridge up with heels on a towel or sliders, walk the feet out slowly, curl them back.",
+  }),
+  M("step-back-burpee", "Step-back Burpee (no jump)", {
+    patterns: ["core", "push-h"],
+    modality: "G",
+    skill: 1,
+    roles: ["metcon"],
+    pace: 4.5,
+    max: 30,
+    many: "Step-back Burpees (no jump)",
+    scale: "hands on a bench or bed",
+    cue: "Hands down, step one foot back then the other, push-up, step in and stand tall. No jump.",
+  }),
+  M("db-curl", "DB Curl", {
+    patterns: ["pull-h"],
+    modality: "W",
+    equipment: ["dumbbell"],
+    skill: 1,
+    roles: ["accessory"],
+    pace: 2.5,
+    areas: ["arms"],
+    load: { kg: [12, 8], kind: "db2" },
+    cue: "Elbows pinned to the ribs, curl without swinging, lower slowly.",
+  }),
+  M("db-lateral-raise", "DB Lateral Raise", {
+    patterns: ["push-v"],
+    modality: "W",
+    equipment: ["dumbbell"],
+    skill: 1,
+    roles: ["accessory"],
+    pace: 2.5,
+    areas: ["arms"],
+    load: { kg: [8, 5], kind: "db2" },
+    cue: "Soft elbows, raise to shoulder height, lead with the elbows, lower for 2 s.",
+  }),
+  M("db-triceps-extension", "DB Overhead Triceps Extension", {
+    patterns: ["push-h"],
+    modality: "W",
+    equipment: ["dumbbell"],
+    skill: 1,
+    roles: ["accessory"],
+    pace: 3,
+    many: "DB Overhead Triceps Extensions",
+    areas: ["arms"],
+    load: { kg: [16, 10], kind: "db" },
+    cue: "Both hands under one DB, elbows point forward, lower behind the head, press to lockout.",
+  }),
+  M("box-dip", "Bench Dip", {
+    patterns: ["push-h"],
+    modality: "G",
+    equipment: ["box"],
+    skill: 1,
+    roles: ["accessory"],
+    pace: 2.5,
+    max: 25,
+    areas: ["arms"],
+    scale: "knees bent, feet close",
+    cue: "Hands on the edge, elbows back not out, lower until the upper arms are parallel.",
+  }),
   M("high-knees", "High Knees", {
     patterns: ["mono"],
     modality: "M",
@@ -1665,6 +1788,42 @@ export const MOVEMENTS = [
     cue: "Count each knee. Drive them to hip height, pump the arms.",
   }),
 ];
+
+// Built-ins that load the knees, grouped by the family that decides the knee-friendly
+// swap (see knee.js). Everything not listed here is knee-friendly.
+export const KNEE_FAMILIES = {
+  squat: ["bb-back-squat", "bb-overhead-squat"],
+  frontsquat: ["bb-front-squat"],
+  goblet: ["db-goblet-squat", "db-front-squat", "kb-goblet-squat", "kb-double-front-squat", "kb-single-rack-squat"],
+  airsquat: ["air-squat", "tempo-squat"],
+  wallsit: ["wall-sit"],
+  cossack: ["kb-cossack-squat", "cossack-squat"],
+  pistol: ["pistol"],
+  lunge: [
+    "walking-lunge",
+    "db-walking-lunge",
+    "kb-rack-lunge",
+    "bb-rack-lunge",
+    "kb-reverse-lunge",
+    "kb-tactical-lunge",
+    "kb-overhead-lunge",
+    "reverse-lunge",
+  ],
+  split: ["db-split-squat", "kb-split-squat", "bulgarian-split-squat"],
+  stepup: ["box-step-up"],
+  thruster: ["bb-thruster", "db-thruster", "kb-thruster"],
+  jump: ["jump-squat", "jumping-lunge", "broad-jump", "box-jump", "kb-goblet-jump-squat"],
+  hop: ["tuck-jump", "skater", "kb-lateral-hop-over"],
+  run: ["run", "shuttle"],
+  rope: ["double-under", "single-under"],
+  jacks: ["jumping-jack", "high-knees"],
+  burpee: ["burpee", "burpee-box-over"],
+};
+
+const KNEE_OF = {};
+Object.entries(KNEE_FAMILIES).forEach(([family, list]) => list.forEach((id) => (KNEE_OF[id] = family)));
+
+export const MOVEMENTS = BUILT_INS.map((m) => (KNEE_OF[m.id] ? { ...m, knee: KNEE_OF[m.id] } : m));
 
 export const MOVEMENT_BY_ID = Object.fromEntries(MOVEMENTS.map((m) => [m.id, m]));
 

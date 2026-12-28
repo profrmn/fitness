@@ -5,6 +5,7 @@ import Txt from "./Txt";
 import Check from "./Check";
 import Icon from "./Icon";
 import { Bullets, Card, Field, IconButton } from "./ui";
+import { KneeSub } from "./Knee";
 
 const TAGS = {
   warm: { label: "Warm-up", tone: "cool" },
@@ -46,7 +47,7 @@ export function MetaPill({ text, icon = "timer", color }) {
   );
 }
 
-export default function SectionCard({ sec, done, onToggle, getLog, setLog, onRegenerate }) {
+export default function SectionCard({ sec, done, onToggle, getLog, setLog, onRegenerate, subFor }) {
   const { C } = useTheme();
   const opacity = useDoneFade(done);
   const tag = TAGS[sec.id] || { label: sec.kind === "lifts" ? "Strength" : "Block", tone: "cool" };
@@ -78,18 +79,19 @@ export default function SectionCard({ sec, done, onToggle, getLog, setLog, onReg
             </Txt>
           ) : null}
 
-          {sec.kind === "list" ? <Bullets items={sec.items} /> : null}
+          {sec.kind === "list" ? <Bullets items={sec.items} subFor={subFor} /> : null}
 
           {sec.kind === "lifts"
             ? sec.lifts.map((l, i) => (
                 <View key={i} style={{ marginTop: 12, paddingTop: i ? 12 : 0, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
                   <Txt v="h3">{l.name}</Txt>
+                  {subFor ? <KneeSub subs={subFor(l.name)} /> : null}
                   {l.text ? (
                     <Txt v="strong" style={{ fontSize: 18, lineHeight: 25, marginTop: 2 }}>
                       {l.text}
                     </Txt>
                   ) : null}
-                  {l.items ? <Bullets items={l.items} /> : null}
+                  {l.items ? <Bullets items={l.items} subFor={subFor} /> : null}
                   {l.cue ? (
                     <Txt v="small" muted style={{ marginTop: 4 }}>
                       {l.cue}

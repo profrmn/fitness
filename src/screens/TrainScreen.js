@@ -9,6 +9,9 @@ import Icon from "../components/Icon";
 import SectionList from "../components/SectionList";
 import { ProgressBar, ProgressRing } from "../components/Progress";
 import { Chip, GlowCard, ScreenHeader, SectionTitle } from "../components/ui";
+import { GoalPills } from "../components/Goals";
+import { KneeToggle } from "../components/Knee";
+import { countKneeSwaps } from "../generator/knee";
 import { tap } from "../utils/haptics";
 
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
@@ -16,13 +19,15 @@ const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 export function useActivePlan() {
   const { state } = useStore();
   const rec = state.activePlan !== BASE_PLAN ? state.plans[state.activePlan] : null;
-  return rec ? { id: rec.id, name: rec.name, plan: rec.plan } : { id: BASE_PLAN, name: "8-week plan v5.1", plan: basePlan };
+  return rec
+    ? { id: rec.id, name: rec.name, plan: rec.plan, options: rec.options || null }
+    : { id: BASE_PLAN, name: "8-week plan v5.1", plan: basePlan, options: null };
 }
 
 export default function TrainScreen() {
   const { state, setState } = useStore();
   const { C } = useTheme();
-  const { id: planId, name: planName, plan } = useActivePlan();
+  const { id: planId, name: planName, plan, options } = useActivePlan();
   const mains = plan.mainSessions || ["S1", "S2", "S3"];
   const sessionKeys = Object.keys(plan.sessionNames);
   const week = clamp(state.week, 1, plan.weeks.length);
@@ -30,6 +35,7 @@ export default function TrainScreen() {
   const wk = plan.weeks.find((x) => x.week === week) || plan.weeks[0];
   const secs = wk.sessions[session] || [];
   const block = plan.blocks[wk.block] || { n: "", d: "" };
+  const kneeGear = options ? options.equipment : null;
   const key = (w, s, id) => progressKey(planId, w, s, id);
 
   const set = (patch) => setState((s) => ({ ...s, ...patch }));
@@ -82,6 +88,7 @@ export default function TrainScreen() {
   return (
     <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
       <ScreenHeader kicker={planName} title="Train" />
+      <GoalPills options={options} style={{ marginTop: -6, marginBottom: 14 }} />
 
       {plans.length ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingBottom: 14 }}>
@@ -213,7 +220,14 @@ export default function TrainScreen() {
       </View>
 
       <View style={{ height: 16 }} />
+      <KneeToggle
+        on={state.kneeSubs}
+        onChange={(v) => setState((s) => ({ ...s, kneeSubs: v }))}
+        count={state.kneeSubs ? countKneeSwaps(secs, { equipment: kneeGear, custom: state.customMovements }) : null}
+        style={{ marginBottom: 14 }}
+      />
       <SectionList
+        equipment={kneeGear}
         sections={secs}
         isDone={(id) => !!state.done[key(week, session, id)]}
         onToggle={toggle}

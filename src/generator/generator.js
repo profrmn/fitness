@@ -3,6 +3,7 @@ import { ALL_EQUIPMENT, DRILLS, STRETCHES, isAvailable, primaryPattern } from ".
 import { formatItem, formatQty, niceQty, scaledLoad } from "./format";
 import { buildDb } from "./custom";
 import { WOD_NAMES } from "./names";
+import { DEFAULT_GOAL, mainShare, normalizeGoal, normalizeTargets, patternsFor, profileFor, targetBoost } from "./goals";
 
 export const DURATIONS = [30, 45, 60];
 
@@ -34,6 +35,8 @@ export const DEFAULT_OPTIONS = {
   equipment: ALL_EQUIPMENT,
   smallSpace: false,
   cooldown: true,
+  goal: DEFAULT_GOAL,
+  targets: [],
 };
 
 const LOAD_FACTOR = { 1: 0.7, 2: 0.85, 3: 1 };
@@ -79,6 +82,8 @@ export function normalizeOptions(o = {}) {
   opts.equipment = (opts.equipment || []).filter((e) => ALL_EQUIPMENT.includes(e));
   opts.smallSpace = opts.smallSpace === true;
   opts.cooldown = opts.cooldown !== false;
+  opts.goal = normalizeGoal(opts.goal);
+  opts.targets = normalizeTargets(opts.targets);
   opts.custom = Array.isArray(opts.custom) ? opts.custom.filter((x) => x && typeof x === "object") : [];
   opts.disabled = Array.isArray(opts.disabled) ? opts.disabled.filter((x) => typeof x === "string") : [];
   return opts;
@@ -95,7 +100,7 @@ export function budget(opts) {
     const acc = d >= 45 ? Math.round(rest * 0.25) : 0;
     return { warm, main: 0, wod: rest - acc, acc, cool };
   }
-  const main = Math.round(rest * 0.45);
+  const main = Math.round(rest * mainShare(opts.goal, opts.targets));
   return { warm, main, wod: rest - main, acc: 0, cool };
 }
 
@@ -119,7 +124,32 @@ function implementWeight(m) {
 
 // ---------------------------------------------------------------- strength
 
-export function strengthScheme(lift, intensity, sets, rng, prog = {}) {
+function goalScheme(lift, intensity, sets, prog, g) {
+  const barbell = lift.load && lift.load.kind === "bb";
+  const side = lift.perSide ? "/side" : "";
+  const step = prog.step || 0;
+  const rpe = Math.min(9, g.rpe[intensity] + Math.min(step, 1));
+  if (barbell) {
+    let reps;
+    let pct;
+    if (g.pctBase) {
+      pct = Math.min(g.pctMax, g.pctBase[intensity] + step * g.pctStep);
+      reps = pct < 80 ? 5 : pct < 86 ? 3 : pct < 90 ? 2 : 1;
+    } else {
+      reps = g.bbReps[intensity];
+      pct = Math.min(g.pctMax, g.bbPct[reps] + step * g.pctStep);
+    }
+    let n = clamp(sets, g.sets[0], g.sets[1]);
+    if (g.pctBase && reps >= 3) n = Math.max(n, 5);
+    return { text: `${n}×${reps} @ ${pct}% 1RM (RPE ${rpe})${g.tempo}, ${g.rest}`, pct, sets: n, reps };
+  }
+  const base = (lift.load ? g.looseReps : g.bodyReps)[intensity];
+  const reps = clamp(base + (lift.load ? -step : step), 3, lift.max);
+  const n = clamp(sets, g.sets[0], g.sets[1]);
+  return { text: `${n}×${reps}${side} @ RPE ${rpe}${g.tempo}, ${g.rest}`, rpe, sets: n, reps };
+}
+
+export function strengthScheme(lift, intensity, sets, rng, prog = {}, goal = DEFAULT_GOAL) {
   const barbell = lift.load && lift.load.kind === "bb";
   const side = lift.perSide ? "/side" : "";
   const style = rng.pick(["straight", "climb", "top"]);
@@ -129,11 +159,17 @@ export function strengthScheme(lift, intensity, sets, rng, prog = {}) {
       ? { text: "3×5 @ 60% 1RM: fast, perfect reps", pct: 60, sets: 3, reps: 5 }
       : { text: `3×8${side} @ RPE 5–6, easy tempo`, rpe: 5, sets: 3, reps: 8 };
   }
+  const g = profileFor(goal).lift;
+  if (prog.test && g && !g.pctBase && barbell) {
+    return { text: "Work up to a heavy set of 8 (RPE 9), then 2×8 @ 85% of that load", pct: 90, sets: 3, reps: 8 };
+  }
   if (prog.test) {
     return barbell
       ? { text: "Build to a heavy single over 6–8 sets (RPE 9), then 1×3 @ 85% of it", pct: 95, sets: 8, reps: 1 }
       : { text: `1 max-quality set${side} (stop 1 rep shy of failure), then 2 sets at 70% of those reps`, rpe: 9, sets: 3, reps: 0 };
   }
+
+  if (g) return goalScheme(lift, intensity, sets, prog, g);
 
   const step = prog.step || 0;
   if (barbell) {
@@ -163,7 +199,12 @@ export function strengthScheme(lift, intensity, sets, rng, prog = {}) {
 
 function buildStrength(ctx, rng, extras) {
   const { opts, pool, b, avoid } = ctx;
-  const wanted = FOCUS_PATTERNS[opts.focus].strength;
+  const goal = profileFor(opts.goal);
+  const targets = opts.targets || [];
+  let wanted = FOCUS_PATTERNS[opts.focus].strength;
+  if (opts.focus === "full" && targets.length) {
+    wanted = [...new Set([...wanted, ...patternsFor(targets).filter((p) => !["core", "mono", "plyo", "carry"].includes(p))])];
+  }
   const strengthPool = pool.filter((m) => m.roles.includes("strength"));
   let cands = strengthPool.filter((m) => wanted.includes(primaryPattern(m)));
   if (!cands.length) cands = strengthPool;
@@ -175,7 +216,8 @@ function buildStrength(ctx, rng, extras) {
 
   const patternWeight = STRENGTH_PATTERN_WEIGHT[opts.focus] || {};
   const locked = extras.liftId && strengthPool.find((m) => m.id === extras.liftId);
-  const lift = locked || rng.weighted(cands, (m) => implementWeight(m) * (patternWeight[primaryPattern(m)] || 1));
+  const lift =
+    locked || rng.weighted(cands, (m) => implementWeight(m) * (patternWeight[primaryPattern(m)] || 1) * targetBoost(m, targets, { gain: 2.5 }));
 
   const withAccessory = b.main >= 18;
   const primaryMinutes = withAccessory ? b.main - 8 : b.main;
@@ -184,27 +226,42 @@ function buildStrength(ctx, rng, extras) {
   const lifts = [];
   const patterns = [primaryPattern(lift)];
   let accessory = null;
+  let accessory2 = null;
   let core = null;
+  let core2 = null;
   if (withAccessory) {
     const accPool = pool.filter(
       (m) =>
         m.roles.includes("accessory") && m.unit === "reps" && primaryPattern(m) !== primaryPattern(lift) && primaryPattern(m) !== "core",
     );
     const pullFirst = ["push-v", "push-h", "squat", "olympic"].includes(primaryPattern(lift));
-    accessory = rng.weighted(accPool, (m) => {
+    const accWeight = (m) => {
       const p = primaryPattern(m);
-      let w = wanted.includes(p) ? 3 : 1;
+      let w = targets.length ? 1.5 : wanted.includes(p) ? 3 : 1;
       if (pullFirst && p.startsWith("pull")) w *= 2;
-      return w;
-    });
-    core = rng.weighted(
-      pool.filter((m) => m.roles.includes("core") && m.unit !== "m"),
-      () => 1,
-    );
+      return w * targetBoost(m, targets, { gain: 6, floor: 0.6 });
+    };
+    accessory = rng.weighted(accPool, accWeight);
+    const corePool = pool.filter((m) => m.roles.includes("core") && m.unit !== "m");
+    core = rng.weighted(corePool, () => 1);
+    const liftTargets = targets.filter((t) => t !== "core" && t !== "cardio");
+    if (accessory && (goal.acc.extra || liftTargets.length)) {
+      accessory2 = rng.weighted(
+        accPool.filter((m) => m !== accessory && primaryPattern(m) !== primaryPattern(accessory)),
+        accWeight,
+      );
+    }
+    if (core && (goal.acc.cores > 1 || targets.includes("core"))) {
+      core2 = rng.weighted(
+        corePool.filter((m) => m !== core),
+        () => 1,
+      );
+    }
     if (accessory) patterns.push(primaryPattern(accessory));
+    if (accessory2) patterns.push(primaryPattern(accessory2));
   }
 
-  const scheme = strengthScheme(lift, opts.intensity, sets, rng, extras.progression);
+  const scheme = strengthScheme(lift, opts.intensity, sets, rng, extras.progression, opts.goal);
   lifts.push({
     name: lift.name,
     text: scheme.text,
@@ -216,18 +273,20 @@ function buildStrength(ctx, rng, extras) {
   });
 
   if (accessory || core) {
-    const accReps = { 1: 12, 2: 10, 3: 8 }[opts.intensity];
+    const accReps = goal.acc.reps[opts.intensity];
     const holdSec = { 1: 30, 2: 40, 3: 45 }[opts.intensity];
     const items = [];
-    if (accessory) {
-      const reps = clamp(accReps, accessory.min, accessory.max);
-      items.push(`${formatQty(reps, accessory)}, ${accessory.load ? "moderate load" : "controlled"}`);
-    }
-    if (core) items.push(formatQty(core.unit === "sec" ? holdSec : clamp(accReps + 4, core.min, core.max), core));
+    [accessory, accessory2].filter(Boolean).forEach((a) => {
+      const reps = clamp(accReps, a.min, a.max);
+      items.push(`${formatQty(reps, a)}, ${a.load ? "moderate load" : "controlled"}`);
+    });
+    [core, core2].filter(Boolean).forEach((c) => {
+      items.push(formatQty(c.unit === "sec" ? holdSec : clamp(accReps + 4, c.min, c.max), c));
+    });
     lifts.push({
-      name: "Accessory superset · 3 rounds",
+      name: `Accessory superset · ${goal.acc.rounds} rounds`,
       items,
-      cue: "Rest 60 s between rounds. Smooth, controlled reps.",
+      cue: goal.acc.rest,
     });
   }
 
@@ -242,7 +301,7 @@ function buildStrength(ctx, rng, extras) {
     log: { field: "anchor", label: "Weights used (all sets)" },
     avoid: [primaryPattern(lift)],
     patterns,
-    movements: [lift, accessory, core].filter(Boolean).map((m) => m.id),
+    movements: [lift, accessory, accessory2, core, core2].filter(Boolean).map((m) => m.id),
   };
 }
 
@@ -299,28 +358,37 @@ function buildMain(ctx, seed, extras) {
 
 const FORMATS = ["amrap", "fortime", "emom", "intervals", "chipper"];
 
-function formatWeight(f, focus, min) {
+function formatWeight(f, focus, min, mc = profileFor().metcon) {
   const engine = focus === "engine";
+  const gate = (def) => mc.gates[f] || def;
+  let w;
   switch (f) {
     case "amrap":
-      return engine ? 1 : 3;
+      w = engine ? 1 : 3;
+      break;
     case "fortime":
-      return engine ? 1 : 3;
+      w = engine ? 1 : 3;
+      break;
     case "emom":
-      return min >= 8 ? 2 : 0;
+      w = min >= gate(8) ? 2 : 0;
+      break;
     case "intervals":
-      return engine ? 5 : min >= 14 ? 1.5 : 0;
+      w = engine ? 5 : min >= gate(14) ? 1.5 : 0;
+      break;
     case "chipper":
-      return min >= 15 ? (engine ? 0.5 : 1) : 0;
+      w = min >= gate(15) ? (engine ? 0.5 : 1) : 0;
+      break;
     default:
-      return 0;
+      w = 0;
   }
+  return w * (mc.formats[f] === undefined ? 1 : mc.formats[f]);
 }
 
 export function pickBalanced(ctx, rng, count) {
   const { opts, pool, avoid } = ctx;
   const engine = opts.focus === "engine";
   const focusPats = FOCUS_PATTERNS[opts.focus].metcon;
+  const mc = profileFor(opts.goal).metcon;
   const cands = pool.filter((m) => m.roles.includes("metcon"));
   const chosen = [];
   const usedPrimary = new Set();
@@ -333,6 +401,7 @@ export function pickBalanced(ctx, rng, count) {
     const p = primaryPattern(m);
     let w = m.weight;
     if (focusPats) w *= focusPats.includes(p) ? 3 : 0.4;
+    w *= (mc.modality[m.modality] || 1) * (mc.patternBoost[p] || 1) * targetBoost(m, opts.targets, { gain: 1.6 });
     if (engine && m.modality === "M") w *= 3;
     if (opts.focus === "gymnastics" && m.modality === "G") w *= 2.5;
     if (m.patterns.some((x) => usedAll.has(x))) w *= 0.35;
@@ -368,12 +437,15 @@ function buildMetcon(ctx, seed) {
   const { opts, b, db } = ctx;
   const rng = createRng(seed);
   const k = opts.intensity;
-  const factor = LOAD_FACTOR[k];
+  const mc = profileFor(opts.goal).metcon;
+  const factor = LOAD_FACTOR[k] * mc.load;
+  const util = UTIL[k] + mc.util;
   let min = b.wod;
 
-  const style = rng.weighted(FORMATS, (f) => formatWeight(f, opts.focus, min));
+  const style = rng.weighted(FORMATS, (f) => formatWeight(f, opts.focus, min, mc));
   let count =
     style === "chipper" ? rng.int(4, 5) : style === "fortime" || style === "intervals" ? rng.int(2, 3) : rng.int(2, min <= 10 ? 3 : 4);
+  if (mc.extraMoves) count = clamp(count + mc.extraMoves, 2, style === "chipper" ? 6 : 5);
   if (style === "emom") count = Math.min(count, Math.floor(min / 2));
   const workMin = rng.pick([2, 3, 4]);
   const name = rng.pick(WOD_NAMES);
@@ -390,18 +462,18 @@ function buildMetcon(ctx, seed) {
   let score;
   let rounds = null;
   let estSec;
-  let cue = INTENSITY_CUE[k];
+  let cue = mc.cue ? `${INTENSITY_CUE[k]} ${mc.cue}` : INTENSITY_CUE[k];
 
   if (style === "amrap") {
     items = moves.map((m) => make(m, CHUNK_SEC[k]));
     format = `AMRAP ${min}`;
     lines = items.map((it) => formatItem(it, db.byId[it.id]));
     estSec = min * 60;
-    rounds = Math.max(1, Math.round((estSec * UTIL[k]) / roundSec(items)));
+    rounds = Math.max(1, Math.round((estSec * util) / roundSec(items)));
     score = "Rounds + reps";
     cue = `${cue} Target: about ${rounds} rounds.`;
   } else if (style === "fortime") {
-    const target = min * 60 * UTIL[k];
+    const target = min * 60 * util;
     const base = moves.map((m) => make(m, CHUNK_SEC[k]));
     rounds = clamp(Math.round(target / roundSec(base)), 2, 10);
     const perRound = target / rounds - TRANSITION_SEC * count;
@@ -436,7 +508,7 @@ function buildMetcon(ctx, seed) {
     score = "Total rounds across all intervals";
     cue = `${cue} Hold the same pace in every interval.`;
   } else {
-    const target = min * 60 * UTIL[k];
+    const target = min * 60 * util;
     const share = target / count - TRANSITION_SEC;
     items = moves.map((m) => make(m, share));
     format = "CHIPPER";
@@ -484,7 +556,10 @@ function buildAccessory(ctx, seed) {
   const otherPool = pool.filter(
     (m) => (m.roles.includes("accessory") || m.roles.includes("core")) && primaryPattern(m) !== "core" && m.unit !== "sec",
   );
-  const a = rng.weighted(otherPool, (m) => (["pull-h", "carry", "hinge"].includes(primaryPattern(m)) ? 3 : 1));
+  const a = rng.weighted(
+    otherPool,
+    (m) => (["pull-h", "carry", "hinge"].includes(primaryPattern(m)) ? 3 : 1) * targetBoost(m, opts.targets, { gain: 3 }),
+  );
   const c = rng.weighted(corePool, () => 1);
   const moves = [a, c].filter(Boolean);
   const rounds = clamp(Math.floor(b.acc / 3.5), 2, 4);
